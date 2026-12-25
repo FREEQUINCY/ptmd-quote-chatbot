@@ -278,8 +278,8 @@ document.getElementById('cta').onclick=()=>{acceptSession({consent:true,source:'
 const QP=typeof location!=='undefined'?new URLSearchParams(location.search):new URLSearchParams('');
 const EMBED=QP.get('embed')==='1'||window.self!==window.top;if(QP.get('popup')==='1'&&document.body)document.body.classList.add('popup');
 if(QP.get('debug')==='1'&&document.body)document.body.classList.add('debug');
-if(EMBED){acceptSession({consent:QP.get('consent'),sessionId:QP.get('session'),source:QP.get('source')});
- document.body&&document.body.classList&&document.body.classList.add('embed');start()}
+if(EMBED){document.body&&document.body.classList&&document.body.classList.add('embed');document.documentElement.style.background='transparent';document.body.style.background='transparent';const _bot=document.getElementById('bot');if(_bot){_bot.style.borderRadius='44px';_bot.style.overflow='hidden'}
+ acceptSession({consent:QP.get('consent'),sessionId:QP.get('session'),source:QP.get('source')});start()}
 /* Embed (questions page): opens directly at Step 1, no start button.
    Terms sit under the Continue button at Step 1 (same consent node,
    moved in contact()); pressing Continue is the consent. */
