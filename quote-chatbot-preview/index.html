@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!doctype html><tml lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="preconnect" href="https://freequincy.github.io/ptmd-quote-chatbot/">
 <title>Prime Time — Get a Quote</title>
 <style>
@@ -358,12 +358,12 @@ function summary(back){showStep(10);document.getElementById('prog').textContent=
  if(prev)document.getElementById('back').hidden=true;
  function showSent(){
   request.style.display='none';
-  status.textContent='Quote received. Your prefilled text is ready in Messages; press Send there.';
+  status.textContent='';
   document.getElementById('prog').textContent='Your quote · Sent';
  }
  if(prev?.status==='sent'){showSent();return}
  if(prev?.status==='sheet_pending'){
-  status.textContent='Your quote was sent. The backup is still syncing.';
+  status.textContent='';
  }else if(prev){
   status.textContent='We haven’t confirmed delivery. Retry this same request.';
  }
@@ -397,7 +397,7 @@ function summary(back){showStep(10);document.getElementById('prog').textContent=
     if(!response.ok||result?.requestId!==attempt.id||result.urableConfirmed!==true||result.emailConfirmed!==true||result.emailTemplate!=='homepage-quote-v1'){
      status.textContent='We haven’t confirmed delivery. Tap Request a final quote to retry the same request.';return;
     }
-    if(result.sheetConfirmed!==true){attempt.status='sheet_pending';autosave();status.textContent='Your quote was received. We’re confirming the backup.';return;}
+    if(result.sheetConfirmed!==true){attempt.status='sheet_pending';autosave();status.textContent='';return;}
     attempt.status='sent';noteStatus('Quote sent — Urable, email and backup confirmed.');showSent();
    }catch{status.textContent='We haven’t confirmed delivery. Tap Request a final quote to retry the same request.';}
    finally{finalQuoteFlight=false;if(attempt.status!=='sent'){request.disabled=false;request.textContent='Request a final quote';}}
