@@ -276,7 +276,7 @@ if(typeof window!=='undefined'&&window.addEventListener)window.addEventListener(
  if(e.data&&(e.data.type==='ptmd.quote.session'||e.data.type==='ptmd.quote.open')&&acceptSession(e.data)&&!STARTED)start()});
 document.getElementById('cta').onclick=()=>{acceptSession({consent:true,source:'quote-chatbot-cta'});start()};
 const QP=typeof location!=='undefined'?new URLSearchParams(location.search):new URLSearchParams('');
-const EMBED=QP.get('embed')==='1';if(QP.get('popup')==='1'&&document.body)document.body.classList.add('popup');
+const EMBED=QP.get('embed')==='1'||window.self!==window.top;if(QP.get('popup')==='1'&&document.body)document.body.classList.add('popup');
 if(QP.get('debug')==='1'&&document.body)document.body.classList.add('debug');
 if(EMBED){acceptSession({consent:QP.get('consent'),sessionId:QP.get('session'),source:QP.get('source')});
  document.body&&document.body.classList&&document.body.classList.add('embed');start()}
