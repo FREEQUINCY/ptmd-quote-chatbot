@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Service Loop</title>
+<!--
+  PTMD Service Loop — prev/next arrows for every service page.
+  The list below mirrors the ServiceLoop CMS collection (the source of
+  truth). Edit the order there, then re-mirror this list to match.
+  The current page is passed as ?service=<pageUrl>; if absent, the
+  referrer path is used. Arrows wrap at both ends.
+-->
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; background: transparent; overflow: hidden; }
+  .loop-btn {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    width: 44px; height: 44px; border-radius: 8px;
+    background: #ffffff; display: flex; align-items: center; justify-content: center;
+    text-decoration: none; box-shadow: 0 1px 4px rgba(0,0,0,.25);
+  }
+  .loop-btn.prev { left: 8px; }
+  .loop-btn.next { right: 8px; }
+  .loop-btn svg { width: 20px; height: 20px; display: block; }
+</style>
+</head>
+<body>
+<script>
+  var LOOP = [
+    { title: "Car Detailing", pageUrl: "/Services/car-detailing" },
+    { title: "RV Detailing", pageUrl: "/Services/rv-detailing" },
+    { title: "Boat Detailing", pageUrl: "/Services/boat-detailing" },
+    { title: "Truck Wash & Detailing", pageUrl: "/Services/truck-wash-detailing" },
+    { title: "Fleet Detailing", pageUrl: "/Services/fleet-detailing" },
+    { title: "Car Ceramic Coating", pageUrl: "/Services/car-ceramic-coating" },
+    { title: "Boat Ceramic Coating", pageUrl: "/Services/boat-ceramic-coating" },
+    { title: "Camper Ceramic Coating", pageUrl: "/Services/camper-ceramic-coating" },
+    { title: "Ceramic Coating", pageUrl: "/Services/ceramic-coating-summary" },
+    { title: "Mobile Detailing", pageUrl: "/Services/mobile-detailing-summary" },
+    { title: "Aircraft Detailing", pageUrl: "/Services/aircraft-detailing" },
+    { title: "Private Collection Detailing", pageUrl: "/Services/private-collection-detailing" },
+    { title: "Ceramic Coating (NC)", pageUrl: "/ceramic-coating-nc" },
+    { title: "Paint Protection Film", pageUrl: "/paintprotectionfilm" },
+    { title: "Window Tint", pageUrl: "/primetimewindowtint" },
+    { title: "Vehicle Mold Removal", pageUrl: "/vehiclemoldremoval" },
+    { title: "Car Oil Change", pageUrl: "/car-oil-change" }
+  ];
+  var BASE = "https://www.primetimemobiledetail.com";
+  function currentPath() {
+    var q = new URLSearchParams(location.search).get("service");
+    if (q) return q;
+    try {
+      var r = new URL(document.referrer);
+      if (r.hostname.endsWith("primetimemobiledetail.com")) return r.pathname;
+    } catch (e) {}
+    return null;
+  }
+  var path = currentPath();
+  var i = LOOP.findIndex(function (s) { return s.pageUrl === path; });
+  if (i >= 0) {
+    var prev = LOOP[(i - 1 + LOOP.length) % LOOP.length];
+    var next = LOOP[(i + 1) % LOOP.length];
+    var chevL = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="#000" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    var chevR = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="#000" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    var a = document.createElement("a");
+    a.className = "loop-btn prev";
+    a.href = BASE + prev.pageUrl;
+    a.target = "_top";
+    a.setAttribute("aria-label", "Previous service: " + prev.title);
+    a.innerHTML = chevL;
+    document.body.appendChild(a);
+    var b = document.createElement("a");
+    b.className = "loop-btn next";
+    b.href = BASE + next.pageUrl;
+    b.target = "_top";
+    b.setAttribute("aria-label", "Next service: " + next.title);
+    b.innerHTML = chevR;
+    document.body.appendChild(b);
+  }
+</script>
+</body>
+</html>
