@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prime Time Mobile Detailing — Dealership Partnership</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#10151c;--mut:#5a6675;--line:#e3e8ee;--blue:#005bd7;--cyan:#39eaff;--dark:#060d18;--ice:#eef7ff}
+body{font-family:"Google Sans Flex",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#fff;color:var(--ink);line-height:1.55;padding:28px 20px 32px}
+.wrap{max-width:880px;margin:0 auto}
+h2{font-size:28px;font-weight:800;letter-spacing:-.01em;line-height:1.2;margin:0 0 14px}
+h2 .accent{color:var(--blue)}
+p.lede{font-size:16px;color:var(--mut);margin:0 0 20px}
+section{margin:0 0 40px}
+section:last-child{margin-bottom:0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:14px 16px 14px 0;border-bottom:1px solid var(--line)}
+th{font-size:15px;font-weight:800;padding-top:0}
+td.f{font-weight:800;width:22%}
+td{width:39%;color:#26303c}
+td.win{color:var(--ink)}
+td.win b{color:var(--blue)}
+ul.svc{list-style:none}
+ul.svc li{padding:14px 0;border-bottom:1px solid var(--line)}
+ul.svc li:last-child{border-bottom:0}
+ul.svc b{display:block;font-size:16px;margin-bottom:2px}
+ul.svc span{color:#26303c;font-size:15px}
+ul.pts{list-style:none}
+ul.pts li{padding:10px 0 10px 22px;position:relative;font-size:15px;color:#26303c}
+ul.pts li:before{content:"";position:absolute;left:0;top:19px;width:8px;height:8px;border-radius:50%;background:var(--blue)}
+ul.pts b{color:var(--ink)}
+@media(max-width:640px){h2{font-size:23px}table{font-size:14px}th,td{padding:10px 10px 10px 0}td.f{width:26%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<section>
+<h2>In-House Detail Department vs <span class="accent">Prime Time Partnership</span></h2>
+<table>
+<tr><th>Feature</th><th>In-House Detail Department</th><th>Prime Time Mobile Detailing Partnership</th></tr>
+<tr><td class="f">Staffing &amp; Overhead</td><td>Hiring, training, payroll, benefits, and turnover costs are on you.</td><td class="win">Our experienced team handles the work—zero added headcount.</td></tr>
+<tr><td class="f">Equipment &amp; Supplies</td><td>You purchase and maintain machines, chemicals, and coatings.</td><td class="win">Commercial-grade tools, water/power (mobile), and pro coatings included.</td></tr>
+<tr><td class="f">Quality &amp; Consistency</td><td>Results vary depending on technician experience and rush times.</td><td class="win">Standardized, repeatable showroom quality on every vehicle.</td></tr>
+<tr><td class="f">Inventory Spikes</td><td>Backlogs build up during peak sales months or staff absences.</td><td class="win">Scalable mobile and studio capacity built around your lot volume.</td></tr>
+<tr><td class="f">High-Margin Add-Ons</td><td>PPF, window tint, and ceramics usually require separate vendors.</td><td class="win">Detailing, paint correction, ceramic coating, PPF, and tint under one partner.</td></tr>
+<tr><td class="f">Vehicle History Value</td><td>Internal wash bays rarely document reconditioning for buyers.</td><td class="win"><b>Official CARFAX reporting via Urable</b> adds verified value to every VIN.</td></tr>
+</table>
+</section>
+
+<section>
+<h2>Complete Lot &amp; Front-Line Protection Services</h2>
+<p class="lede">We tailor service tiers for front-line ready vehicles, auction turnarounds, and high-margin F&amp;I protection packages:</p>
+<ul class="svc">
+<li><b>Lot &amp; Showroom Auto Detailing</b><span>Comprehensive interior sanitization, steam cleaning, stain extraction, and exterior hand washes for new arrivals, trade-ins, and showroom displays.</span></li>
+<li><b>Paint Correction</b><span>Single- and multi-stage machine polishing to remove swirl marks, light scratches, oxidation, and wash marring so pre-owned inventory shines under lot lights.</span></li>
+<li><b>Ceramic Coatings</b><span>Long-term hydrophobic protection that shields inventory against North Carolina pollen, road grime, and UV rays while enhancing resale appeal.</span></li>
+<li><b>Paint Protection Film (PPF)</b><span>Self-healing clear film installed on high-impact areas (front bumpers, hoods, fenders, mirrors) to prevent rock chips during test drives and transport.</span></li>
+<li><b>Window Tinting</b><span>High-heat-rejection carbon and ceramic window films that keep cabins cool during NC summers and boost front-line curb appeal.</span></li>
+</ul>
+</section>
+
+<section>
+<h2>Boost Resale Value with CARFAX Verified Service Reporting</h2>
+<p class="lede" style="color:#26303c">Every service we perform—from full detailing and paint correction to ceramic coatings, PPF, and window tint—can be <b style="color:var(--ink)">officially registered to the vehicle’s CARFAX History Report through Urable</b>.</p>
+<ul class="pts">
+<li><b>Higher Buyer Confidence:</b> Shoppers see documented proof of professional care and paint protection directly on the CARFAX report.</li>
+<li><b>Stronger Front-End Gross:</b> Verified ceramic coatings and PPF give your sales team tangible, documented value to present at the desk.</li>
+<li><b>Seamless VIN Tracking:</b> We scan each VIN at check-in so every service is logged accurately and automatically tied to your inventory.</li>
+</ul>
+</section>
+
+</div>
+<script>
+function report(){var h=document.documentElement.scrollHeight;parent.postMessage({type:'ptmd-resize',source:'ptmd-dealer-partnership',height:h},'*')}
+window.addEventListener('load',report);window.addEventListener('resize',report);
+if(window.ResizeObserver)new ResizeObserver(report).observe(document.body);
+</script>
+</body>
+</html>

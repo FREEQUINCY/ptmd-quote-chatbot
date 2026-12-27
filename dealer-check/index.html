@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prime Time Mobile Detailing — 60-Second Dealership Partnership Check</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#10151c;--mut:#5a6675;--line:#e3e8ee;--blue:#005bd7;--ice:#eef7ff;--dark:#060d18}
+body{font-family:"Google Sans Flex",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#fff;color:var(--ink);line-height:1.55;padding:28px 20px 32px}
+.wrap{max-width:640px;margin:0 auto}
+h2{font-size:26px;font-weight:800;letter-spacing:-.01em;line-height:1.2;margin:0 0 8px}
+p.sub{font-size:15px;color:var(--mut);margin:0 0 22px}
+.prog{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:0 0 22px}
+.prog i{display:block;height:100%;background:var(--blue);border-radius:3px;transition:width .25s ease}
+.step{display:none}
+.step.on{display:block}
+label.fl{display:block;font-size:13px;font-weight:700;color:var(--mut);margin:14px 0 6px}
+input{width:100%;font:inherit;font-size:16px;padding:13px 14px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+input:focus{outline:2px solid var(--blue);outline-offset:0;border-color:var(--blue)}
+.err{display:none;color:#c81e1e;font-size:13px;margin-top:5px}
+.err.on{display:block}
+.q{font-size:19px;font-weight:800;line-height:1.35;margin:0 0 16px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font:inherit;font-size:15px;padding:14px 16px;margin:0 0 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:#26303c;cursor:pointer;min-height:44px}
+.opt:hover{border-color:var(--blue)}
+.opt .chip{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:var(--ice);color:var(--blue);font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.btn{display:inline-block;font:inherit;font-size:16px;font-weight:700;padding:14px 22px;border:0;border-radius:8px;background:var(--dark);color:#fff;cursor:pointer;min-height:44px;margin-top:18px}
+.btn.blue{background:var(--blue)}
+.btn[disabled]{opacity:.55;cursor:default}
+.back{background:none;border:0;font:inherit;font-size:14px;color:var(--mut);cursor:pointer;padding:10px 0 0}
+.result{background:var(--ice);border-radius:16px;padding:24px 20px;text-align:left}
+.result h3{font-size:22px;font-weight:800;margin:0 0 8px}
+.result p{font-size:15px;color:#26303c}
+.call{display:block;margin-top:14px;font-size:15px}
+.call a{color:var(--blue);font-weight:700;text-decoration:none}
+.saved{font-size:12px;color:var(--mut);text-align:right;height:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h2>60-Second Dealership Partnership Check</h2>
+<p class="sub">Answer 5 quick questions to see which Prime Time dealer tier matches your store’s volume and goals.</p>
+<div class="prog"><i id="bar" style="width:8%"></i></div>
+
+<!-- STEP 0: lead capture -->
+<div class="step on" id="s0">
+<form id="cform" autocomplete="on">
+<label class="fl" for="cf-name">First name</label>
+<input id="cf-name" name="given-name" autocomplete="given-name" placeholder="First name">
+<p class="err" id="err-name">Please add your first name.</p>
+<label class="fl" for="cf-email">Email</label>
+<input id="cf-email" name="email" type="email" autocomplete="email" placeholder="Email">
+<p class="err" id="err-email">Please add a valid email.</p>
+<label class="fl" for="cf-phone">Phone</label>
+<input id="cf-phone" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="Phone">
+<p class="err" id="err-phone">Please add your phone number.</p>
+<button class="btn blue" type="submit" id="go">Start the check</button>
+</form>
+</div>
+
+<!-- QUIZ -->
+<div class="step" id="sq">
+<p class="q" id="qtext"></p>
+<div id="opts"></div>
+<button class="back" id="backb" type="button">← Back</button>
+</div>
+
+<!-- RESULT -->
+<div class="step" id="sr">
+<div class="result">
+<h3 id="rtitle"></h3>
+<p id="rbody"></p>
+<button class="btn blue" id="cta" type="button"></button>
+<span class="call">or call <a href="tel:+19194360143">(919) 436-0143</a></span>
+</div>
+</div>
+
+<p class="saved" id="saved"></p>
+</div>
+
+<script>
+var API='https://ptmd-master-booking-preview.ryandennie.workers.dev';
+var S={name:'',email:'',phone:'',sessionId:'',token:'',revision:0,answers:{},sent:false};
+var QS=[
+ {k:'q1_volume',q:'How many pre-owned or new vehicles does your rooftop retail per month?',o:[['A','Under 25 vehicles',0],['B','25–75 vehicles',1],['C','75+ vehicles',2]]},
+ {k:'q2_bottleneck',q:'What is your biggest reconditioning bottleneck right now?',o:[['A','Turnaround speed—cars sit too long waiting to get front-line ready',1],['B','Finding reliable, skilled detailers without payroll headaches',1],['C','Increasing front-end gross with high-margin protection packages (PPF, Ceramics, Tint)',2],['D','We don’t have a bottleneck; just comparing vendor pricing',0]]},
+ {k:'q3_bay',q:'Do you have dedicated indoor bay space with power and water for on-site work?',o:[['A','Yes, we have covered/indoor bay space available',1],['B','No, we need a fully self-contained mobile unit on our lot',1],['C','No, we prefer to shuttle vehicles to your Raleigh studio',0]]},
+ {k:'q4_addons',q:'Are you looking to offer Ceramic Coatings, PPF, or Window Tint to buyers?',o:[['A','Yes—we want pre-loaded front-line packages or F&I menu add-ons',2],['B','Maybe later, right now we just need core detailing and paint correction',1],['C','No, we only need basic wash/vac services',0]]},
+ {k:'q5_carfax',q:'How important is verified CARFAX service reporting (via Urable) to your used car team?',o:[['A','Very important—it helps justify pricing and builds buyer trust',2],['B','Nice to have, though not our top priority',1],['C','Not important to our sales process',0]]}
+];
+var RESULTS={
+ A:{t:'You’re an Ideal Premier Partner',b:'Your inventory volume and focus on front-line gross make you a strong match for a dedicated Prime Time partnership. You qualify for custom volume tier pricing, priority mobile scheduling, F&I protection packages, and full CARFAX reporting via Urable.',cta:'Schedule a 15-Minute Lot Walkthrough'},
+ B:{t:'You’re a Great Fit for On-Demand Studio Service',b:'A full-time on-lot crew might be more than you need right now, but our Raleigh studio (335 Sherwee Dr) is built for stores like yours. Send your specialty trade-ins, multi-stage paint corrections, PPF, and tint jobs to us with fast dealer turnaround and CARFAX logging.',cta:'Request Our Dealer Rate Sheet'}
+};
+var qi=-1;
+function $(id){return document.getElementById(id)}
+function report(){var h=document.documentElement.scrollHeight;parent.postMessage({type:'ptmd-resize',source:'ptmd-dealer-check',height:h},'*')}
+function uuid(){if(typeof crypto!=='undefined'&&crypto.randomUUID)return crypto.randomUUID();return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,function(c){var r=Math.random()*16|0;return(c==='x'?r:(r&0x3|0x8)).toString(16)})}
+function show(id){['s0','sq','sr'].forEach(function(x){$(x).classList.toggle('on',x===id)});report()}
+function bar(p){$('bar').style.width=p+'%'}
+function clean(v){return String(v||'').replace(/[<>]/g,'').trim().slice(0,1200)}
+function snapshot(){var rows=[{key:'source',label:'Source',value:'Dealership Partnership Check'}];
+ rows.push({key:'phone',label:'Phone',value:clean(S.phone)});
+ QS.forEach(function(x){var a=S.answers[x.k];if(a)rows.push({key:x.k,label:x.q,value:a.letter+') '+a.text})});
+ if(S.result)rows.push({key:'result',label:'Result',value:S.result==='A'?'Ideal Premier Partner':'On-Demand Studio Service'});
+ return rows}
+function ensureLead(){if(S.token)return Promise.resolve(S.token);
+ if(!S.sessionId)S.sessionId=uuid();
+ return fetch(API+'/api/booking-sessions',{method:'POST',headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({tenantId:'ptmd',sessionId:S.sessionId,firstName:S.name,email:S.email,phone:S.phone||'',consent:false,reminderEmailOptIn:false})})
+ .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
+ .then(function(x){if(!x.ok||!x.j||x.j.status!=='SAVED'||!x.j.resumeToken)throw new Error('lead');S.token=x.j.resumeToken;$('saved').textContent='Saved';return S.token})}
+function sync(){if(!S.token)return Promise.resolve(false);
+ S.revision+=1;
+ return fetch(API+'/api/booking-answers',{method:'PATCH',keepalive:true,headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({tenantId:'ptmd',sessionId:S.sessionId,token:S.token,formId:'dealership-check',formVersion:'2026-12-27.1',revision:S.revision,answers:snapshot()})})
+ .then(function(r){if(r.ok)$('saved').textContent='Saved';return r.ok}).catch(function(){return false})}
+$('cform').addEventListener('submit',function(e){e.preventDefault();
+ S.name=clean($('cf-name').value);S.email=clean($('cf-email').value);S.phone=clean($('cf-phone').value);
+ var ok=true;
+ $('err-name').classList.toggle('on',!(ok=!!S.name&&ok));
+ $('err-email').classList.toggle('on',!(ok=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(S.email)&&ok));
+ $('err-phone').classList.toggle('on',!(ok=S.phone.replace(/\D/g,'').length>=7&&ok));
+ if(!ok)return;
+ $('go').disabled=true;$('go').textContent='Starting…';
+ ensureLead().then(function(){return sync()}).catch(function(){}).then(function(){$('go').disabled=false;$('go').textContent='Start the check';qi=0;ask()});
+});
+function ask(){var x=QS[qi];show('sq');bar(20+qi*15);
+ $('qtext').textContent=(qi+1)+'. '+x.q;
+ var box=$('opts');box.innerHTML='';
+ x.o.forEach(function(o){var b=document.createElement('button');b.type='button';b.className='opt';
+  b.innerHTML='<span class="chip">'+o[0]+'</span><span></span>';b.lastChild.textContent=o[1];
+  b.addEventListener('click',function(){S.answers[x.k]={letter:o[0],text:o[1],pts:o[2]};
+   if(qi<QS.length-1){qi++;sync();ask()}else{finish()}});box.appendChild(b)});
+ $('backb').style.visibility=qi===0?'visible':'visible';report()}
+$('backb').addEventListener('click',function(){if(qi>0){qi--;ask()}else{show('s0');bar(8)}});
+function finish(){var pts=0;QS.forEach(function(x){var a=S.answers[x.k];if(a)pts+=a.pts});
+ S.result=pts>=6?'A':'B';var r=RESULTS[S.result];
+ $('rtitle').textContent=r.t;$('rbody').textContent=r.b;$('cta').textContent=r.cta;
+ bar(100);show('sr');sync()}
+$('cta').addEventListener('click',function(){if(S.sent)return;var b=$('cta');b.disabled=true;b.textContent='Sending…';
+ var lines=['Dealership Partnership Check — result: '+(S.result==='A'?'Ideal Premier Partner':'On-Demand Studio Service')];
+ QS.forEach(function(x){var a=S.answers[x.k];if(a)lines.push(x.q+' '+a.letter+') '+a.text)});
+ lines.push('Requested: '+RESULTS[S.result].cta);
+ var msg=lines.join('\n');
+ var send=function(){return fetch(API+'/api/booking-messages/quote-confirmation-v1',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({tenantId:'ptmd',sessionId:S.sessionId,token:S.token,requestId:uuid(),service:'Dealership Partnership Check',message:msg,emailTemplate:'homepage-quote-v1'})})};
+ ensureLead().then(function(){return sync()}).then(send).then(function(r){if(r&&r.ok){S.sent=true;b.textContent='Request received — we’ll be in touch.'}else{b.disabled=false;b.textContent=RESULTS[S.result].cta}})
+ .catch(function(){b.disabled=false;b.textContent=RESULTS[S.result].cta})});
+window.addEventListener('load',report);window.addEventListener('resize',report);
+</script>
+</body>
+</html>
