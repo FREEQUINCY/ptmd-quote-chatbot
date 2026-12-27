@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction B — Showroom Rows</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#10151c;--mut:#5a6675;--line:#e3e8ee;--blue:#005bd7;--ice:#eef7ff}
+body{font-family:"Google Sans Flex",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#fff;color:var(--ink);line-height:1.55;padding:0 20px 36px}
+.wrap{max-width:880px;margin:0 auto}
+.tag{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);background:var(--ice);border-radius:8px;padding:6px 12px;margin:20px 0 14px}
+.hero{border-radius:16px;overflow:hidden;position:relative;margin:0 0 28px}
+.hero img{width:100%;height:300px;object-fit:cover;display:block}
+.hero .cap{position:absolute;left:0;right:0;bottom:0;padding:44px 24px 20px;background:linear-gradient(transparent,rgba(6,13,24,.82));color:#fff}
+.hero h2{font-size:32px;font-weight:800;letter-spacing:-.01em;line-height:1.15}
+.hero p{font-size:15px;color:#d8f6ff;margin-top:4px}
+section{margin:0 0 44px}
+section:last-child{margin-bottom:0}
+h3.sec{font-size:28px;font-weight:800;letter-spacing:-.01em;margin:0 0 18px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row img{width:100%;height:190px;object-fit:cover;border-radius:16px;display:block}
+.row b{display:block;font-size:19px;margin-bottom:4px}
+.row p{font-size:15px;color:#26303c}
+.row:nth-child(even) img{order:2}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.vs .col{border:1px solid var(--line);border-radius:16px;padding:20px}
+.vs .col.win{background:var(--ice);border-color:var(--ice)}
+.vs h4{font-size:16px;font-weight:800;margin:0 0 12px}
+.vs .col.win h4{color:var(--blue)}
+.vs ul{list-style:none}
+.vs li{font-size:14px;color:#26303c;padding:8px 0;border-bottom:1px solid var(--line)}
+.vs li:last-child{border-bottom:0}
+.vs li b{color:var(--ink);display:block}
+.bignum{display:flex;gap:28px;flex-wrap:wrap;background:var(--ice);border-radius:16px;padding:24px}
+.bignum div{flex:1;min-width:160px}
+.bignum .n{font-size:40px;font-weight:800;color:var(--blue);line-height:1}
+.bignum .l{font-size:14px;color:#26303c;margin-top:6px}
+@media(max-width:640px){.row{grid-template-columns:1fr}.row:nth-child(even) img{order:0}.vs{grid-template-columns:1fr}.hero h2{font-size:24px}.hero img{height:230px}h3.sec{font-size:23px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<span class="tag">Direction B — Showroom Rows</span>
+<div class="hero">
+<img src="https://static.wixstatic.com/media/137ddc_c761e303871143b5a086272c02cbb85f~mv2_d_4032_3024_s_4_2.jpg" alt="Prime Time mobile unit at work">
+<div class="cap"><h2>Why NC Dealerships Partner With Prime Time</h2><p>4.7 ★ on Google · 600+ reviews · Serving dealers since 2016</p></div>
+</div>
+
+<section>
+<h3 class="sec">Complete Lot &amp; Front-Line Protection Services</h3>
+<div class="row"><img src="https://static.wixstatic.com/media/e81220_7ed119735284432fb16416803c7ffd9bf002.jpg" alt="Lot and showroom detailing"><div><b>Lot &amp; Showroom Auto Detailing</b><p>Comprehensive interior sanitization, steam cleaning, stain extraction, and exterior hand washes for new arrivals, trade-ins, and showroom displays.</p></div></div>
+<div class="row"><img src="https://static.wixstatic.com/media/e81220_64a7603ce8724b6b84182e4b801071dcf002.jpg" alt="Paint correction"><div><b>Paint Correction</b><p>Single- and multi-stage machine polishing to remove swirl marks, light scratches, oxidation, and wash marring so pre-owned inventory shines under lot lights.</p></div></div>
+<div class="row"><img src="https://static.wixstatic.com/media/137ddc_25c28a1113dd44d394efc181ce785485f000.jpg" alt="Ceramic coating"><div><b>Ceramic Coatings</b><p>Long-term hydrophobic protection that shields inventory against North Carolina pollen, road grime, and UV rays while enhancing resale appeal.</p></div></div>
+<div class="row"><img src="https://static.wixstatic.com/media/e81220_17360a78ef404ed6958aee65664e6e30f002.jpg" alt="Paint protection film"><div><b>Paint Protection Film (PPF)</b><p>Self-healing clear film installed on high-impact areas (front bumpers, hoods, fenders, mirrors) to prevent rock chips during test drives and transport.</p></div></div>
+<div class="row"><img src="https://static.wixstatic.com/media/e81220_f8c11bec26214abf9f5052e4cffa6821f002.jpg" alt="Window tinting"><div><b>Window Tinting</b><p>High-heat-rejection carbon and ceramic window films that keep cabins cool during NC summers and boost front-line curb appeal.</p></div></div>
+</section>
+
+<section>
+<h3 class="sec">Side by Side</h3>
+<div class="vs">
+<div class="col"><h4>In-House Detail Department</h4><ul>
+<li><b>Staffing &amp; Overhead</b>Hiring, training, payroll, benefits, and turnover costs are on you.</li>
+<li><b>Equipment &amp; Supplies</b>You purchase and maintain machines, chemicals, and coatings.</li>
+<li><b>Quality &amp; Consistency</b>Results vary depending on technician experience and rush times.</li>
+<li><b>Inventory Spikes</b>Backlogs build up during peak sales months or staff absences.</li>
+<li><b>High-Margin Add-Ons</b>PPF, window tint, and ceramics usually require separate vendors.</li>
+<li><b>Vehicle History Value</b>Internal wash bays rarely document reconditioning for buyers.</li>
+</ul></div>
+<div class="col win"><h4>Prime Time Partnership</h4><ul>
+<li><b>Staffing &amp; Overhead</b>Our experienced team handles the work—zero added headcount.</li>
+<li><b>Equipment &amp; Supplies</b>Commercial-grade tools, water/power (mobile), and pro coatings included.</li>
+<li><b>Quality &amp; Consistency</b>Standardized, repeatable showroom quality on every vehicle.</li>
+<li><b>Inventory Spikes</b>Scalable mobile and studio capacity built around your lot volume.</li>
+<li><b>High-Margin Add-Ons</b>Detailing, paint correction, ceramic coating, PPF, and tint under one partner.</li>
+<li><b>Vehicle History Value</b>Official CARFAX reporting via Urable adds verified value to every VIN.</li>
+</ul></div>
+</div>
+</section>
+
+<section>
+<h3 class="sec">CARFAX Verified Service Reporting</h3>
+<div class="bignum">
+<div><div class="n">48 hrs</div><div class="l">front-line recon time, down from 5–7 days — Raleigh franchise case study</div></div>
+<div><div class="n">$1,200+</div><div class="l">added average front-end gross on protected units — Cary luxury dealer case study</div></div>
+<div><div class="n">Every VIN</div><div class="l">scanned at check-in and registered to its CARFAX History Report through Urable</div></div>
+</div>
+</section>
+</div>
+<script>
+function report(){var h=document.documentElement.scrollHeight;parent.postMessage({type:'ptmd-resize',source:'ptmd-dealer-direction-b',height:h},'*')}
+window.addEventListener('load',report);window.addEventListener('resize',report);
+if(window.ResizeObserver)new ResizeObserver(report).observe(document.body);
+</script>
+</body>
+</html>

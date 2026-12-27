@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction C — Light Cards</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#10151c;--mut:#5a6675;--line:#e3e8ee;--blue:#005bd7;--ice:#eef7ff;--paper:#fbfaf7}
+body{font-family:"Google Sans Flex",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;padding:28px 20px 36px}
+.wrap{max-width:880px;margin:0 auto}
+.tag{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 12px;margin-bottom:14px}
+h2{font-size:34px;font-weight:800;letter-spacing:-.015em;line-height:1.15;margin:0 0 10px;max-width:600px}
+h2 .accent{color:var(--blue)}
+p.lede{font-size:16px;color:var(--mut);max-width:600px;margin:0 0 26px}
+section{margin:0 0 36px}
+section:last-child{margin-bottom:0}
+h3.sec{font-size:23px;font-weight:800;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+.card .ic{width:44px;height:44px;border-radius:8px;background:var(--ice);color:var(--blue);font-size:20px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.card b{display:block;font-size:16px;margin-bottom:4px}
+.card p{font-size:14px;color:#26303c}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pair .card.win{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pair .card.win p{color:#c9d6e2}
+.pair .card.win .ic{background:rgba(255,255,255,.12);color:var(--ice)}
+.pair ul{list-style:none}
+.pair li{font-size:14px;padding:7px 0;border-bottom:1px solid var(--line)}
+.pair .win li{border-color:rgba(255,255,255,.14)}
+.pair li:last-child{border-bottom:0}
+.pair li b{display:inline;font-size:14px}
+.stat3{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.stat3 .card{text-align:left}
+.stat3 .n{font-size:34px;font-weight:800;color:var(--blue);line-height:1.05}
+.stat3 .l{font-size:13px;color:var(--mut);margin-top:4px}
+@media(max-width:640px){h2{font-size:26px}.pair{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<span class="tag">Direction C — Light Cards</span>
+<h2>Why NC Dealerships Partner With <span class="accent">Prime Time</span></h2>
+<p class="lede">Every service your lot needs, under one partner — and documented on CARFAX. 4.7 ★ on Google, 600+ reviews, serving dealers since 2016.</p>
+
+<section>
+<h3 class="sec">Complete Lot &amp; Front-Line Protection Services</h3>
+<div class="grid">
+<div class="card"><div class="ic">✦</div><b>Lot &amp; Showroom Auto Detailing</b><p>Interior sanitization, steam cleaning, stain extraction, and exterior hand washes for new arrivals, trade-ins, and showroom displays.</p></div>
+<div class="card"><div class="ic">◐</div><b>Paint Correction</b><p>Single- and multi-stage machine polishing to remove swirl marks, light scratches, oxidation, and wash marring.</p></div>
+<div class="card"><div class="ic">⬢</div><b>Ceramic Coatings</b><p>Long-term hydrophobic protection against NC pollen, road grime, and UV rays while enhancing resale appeal.</p></div>
+<div class="card"><div class="ic">▣</div><b>Paint Protection Film (PPF)</b><p>Self-healing clear film on high-impact areas to prevent rock chips during test drives and transport.</p></div>
+<div class="card"><div class="ic">▤</div><b>Window Tinting</b><p>High-heat-rejection carbon and ceramic films that keep cabins cool and boost front-line curb appeal.</p></div>
+<div class="card"><div class="ic">✓</div><b>CARFAX Reporting via Urable</b><p>Every service registered to the vehicle’s CARFAX History Report — documented value on every VIN.</p></div>
+</div>
+</section>
+
+<section>
+<h3 class="sec">Side by Side</h3>
+<div class="pair">
+<div class="card"><div class="ic">In-House</div><ul>
+<li><b>Staffing:</b> hiring, training, payroll, benefits, and turnover are on you.</li>
+<li><b>Equipment:</b> you purchase and maintain machines, chemicals, and coatings.</li>
+<li><b>Quality:</b> results vary with technician experience and rush times.</li>
+<li><b>Spikes:</b> backlogs build in peak months or staff absences.</li>
+<li><b>Add-Ons:</b> PPF, tint, and ceramics usually need separate vendors.</li>
+<li><b>History:</b> wash bays rarely document reconditioning for buyers.</li>
+</ul></div>
+<div class="card win"><div class="ic">Prime Time</div><ul>
+<li><b>Staffing:</b> our experienced team handles the work—zero added headcount.</li>
+<li><b>Equipment:</b> commercial-grade tools, water/power (mobile), and pro coatings included.</li>
+<li><b>Quality:</b> standardized, repeatable showroom quality on every vehicle.</li>
+<li><b>Spikes:</b> scalable mobile and studio capacity built around your lot volume.</li>
+<li><b>Add-Ons:</b> detailing, correction, ceramic, PPF, and tint under one partner.</li>
+<li><b>History:</b> official CARFAX reporting via Urable adds verified value to every VIN.</li>
+</ul></div>
+</div>
+</section>
+
+<section>
+<div class="stat3">
+<div class="card"><div class="n">48 hrs</div><div class="l">front-line recon time, down from 5–7 days (Raleigh franchise case study)</div></div>
+<div class="card"><div class="n">$1,200+</div><div class="l">added average front-end gross on protected units (Cary luxury dealer case study)</div></div>
+<div class="card"><div class="n">24–48 hrs</div><div class="l">priority studio turnaround for Tier 1 On-Demand partners</div></div>
+</div>
+</section>
+</div>
+<script>
+function report(){var h=document.documentElement.scrollHeight;parent.postMessage({type:'ptmd-resize',source:'ptmd-dealer-direction-c',height:h},'*')}
+window.addEventListener('load',report);window.addEventListener('resize',report);
+if(window.ResizeObserver)new ResizeObserver(report).observe(document.body);
+</script>
+</body>
+</html>
