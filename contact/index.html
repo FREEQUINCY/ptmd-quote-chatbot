@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact Prime Time</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#10151c;--mut:#5a6675;--line:#e3e8ee;--blue:#005bd7}
+body{font-family:"Google Sans Flex",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#fff;color:var(--ink);line-height:1.5}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:640px;margin:0 auto;padding:32px 20px}
+.k{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
+h1{font-size:40px;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin-bottom:8px}
+.sub{font-size:16px;color:var(--mut);margin-bottom:24px}
+a.row,button.row{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:64px;padding:16px 0;border:0;border-top:1px solid var(--line);background:none;font:inherit;color:var(--ink);text-decoration:none;text-align:left;cursor:pointer}
+.row .t{font-size:23px;font-weight:800}
+.row .d{display:block;font-size:14px;font-weight:400;color:var(--mut);margin-top:2px}
+.row .arr{font-size:23px;color:var(--blue);flex:none}
+.channels{display:none}
+.channels.open{display:block}
+.channels a.row{padding-left:20px}
+.channels .t{font-size:19px}
+.last{border-bottom:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="k">Prime Time Mobile Detailing</p>
+<h1>Talk to us.</h1>
+<p class="sub">Two ways. Pick one.</p>
+
+<a class="row" href="tel:+19194360143">
+<span><span class="t">Call</span><span class="d">(919) 436-0143</span></span>
+<span class="arr">→</span>
+</a>
+
+<button class="row" id="msgBtn" aria-expanded="false">
+<span><span class="t">Send a message</span><span class="d">Instagram, text, or email</span></span>
+<span class="arr">→</span>
+</button>
+
+<div class="channels" id="channels">
+<a class="row" href="https://www.instagram.com/prime_time_md/" target="_blank" rel="noopener">
+<span><span class="t">Instagram</span><span class="d">@prime_time_md</span></span>
+<span class="arr">→</span>
+</a>
+<a class="row" href="sms:+19194360143">
+<span><span class="t">Text</span><span class="d">(919) 436-0143</span></span>
+<span class="arr">→</span>
+</a>
+<a class="row last" href="mailto:primetimemobiledetailing@gmail.com">
+<span><span class="t">Email</span><span class="d">primetimemobiledetailing@gmail.com</span></span>
+<span class="arr">→</span>
+</a>
+</div>
+</div>
+<script>
+var btn = document.getElementById('msgBtn'), ch = document.getElementById('channels');
+btn.addEventListener('click', function(){
+  var open = ch.classList.toggle('open');
+  btn.setAttribute('aria-expanded', open);
+  report();
+});
+function report(){var h=document.documentElement.scrollHeight;parent.postMessage({type:'ptmd-resize',source:'ptmd-contact',height:h},'*')}
+window.addEventListener('load',report);window.addEventListener('resize',report);
+if(window.ResizeObserver)new ResizeObserver(report).observe(document.body);
+</script>
+</body>
+</html>
