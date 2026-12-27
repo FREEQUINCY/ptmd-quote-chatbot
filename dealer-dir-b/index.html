@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction B — Air</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{line-height:1.55}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px 32px}
+img{max-width:100%}
+section{margin:0 0 32px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card img{width:100%;height:160px;object-fit:cover;display:block}
+.bars{margin:16px 0 20px}
+.bar-row{display:grid;grid-template-columns:210px 1fr 74px;gap:12px;align-items:center;margin-bottom:12px;font-size:14px}
+.bar-track{height:16px;border-radius:8px;overflow:hidden}
+.bar-fill{height:100%;border-radius:8px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:13px 14px}
+.tier ul,.case ul{list-style:none}
+.qa p,.tier li,.case li,.phase p{font-size:14px}
+#check input{width:100%;font:inherit}
+.fcard{padding:24px}
+@media(max-width:640px){.bar-row{grid-template-columns:1fr 74px}.bar-row .who{grid-column:1/-1}}
+
+:root{--ink:#1d1d1f;--mut:#6e6e73;--line:#e8e8ec;--blue:#0066cc;--cyan:#39eaff;--ice:#f5f5f7;--paper:#fbfbfd}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#fff;color:var(--ink);font-weight:400}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.phero{background:#fff;padding:48px 20px 0;max-width:880px;margin:0 auto}
+.phero img.bg{position:static;width:100%;height:320px;object-fit:cover;border-radius:16px;opacity:1;margin-top:24px}
+.phero .in{position:static;color:var(--ink);padding:0}
+.phero .back{font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--blue);text-transform:uppercase;margin-bottom:16px}
+.phero h1{font-size:56px;font-weight:700;letter-spacing:-.02em;line-height:1.05;max-width:600px}
+.phero .sub{font-size:19px;color:var(--mut);margin:12px 0 24px}
+.phero .cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:12px 20px;border-radius:8px;background:var(--blue);color:#fff;font-weight:700;font-size:15px;text-decoration:none}
+.callbtn{display:inline-flex;align-items:center;min-height:48px;padding:12px 20px;border-radius:8px;border:1px solid var(--line);color:var(--blue);font-weight:700;font-size:15px;text-decoration:none}
+.phero .trustline{font-size:14px;color:var(--mut)}
+.intro{max-width:880px;margin:0 auto;padding:32px 20px 8px;font-size:19px;color:#26303c;font-weight:450}
+.trust{display:flex;flex-wrap:wrap;gap:12px;margin:32px 0}
+.trust span{font-size:14px;font-weight:600;background:var(--ice);border-radius:8px;padding:9px 14px}
+.trust b{color:var(--blue)}
+h3.sec{font-size:40px;font-weight:700;letter-spacing:-.02em;margin:0 0 8px}
+p.sub,.lede{font-size:16px;color:var(--mut);margin:0 0 16px;max-width:620px}
+.card{background:#fff}
+.card img{height:200px;border-radius:16px}
+.card .in{padding:16px 0}.card b{display:block;font-size:16px;font-weight:600;margin-bottom:4px}.card p{font-size:14px;color:#26303c}
+.band{background:var(--ice);border-radius:16px;padding:24px}
+.bar-row .who{font-weight:600}.bar-track{background:#fff}.bar-fill.slow{width:100%;background:#c7c7cc}.bar-fill.fast{width:29%;background:var(--blue)}
+.bar-row .val{font-weight:700;text-align:right}
+.stat .n{font-size:40px;font-weight:700;color:var(--ink);line-height:1.05}.stat .l{font-size:13px;color:var(--mut);margin-top:4px}
+th,td{border-bottom:1px solid var(--line)}th{font-weight:700}td.f{font-weight:600;width:22%}td{color:#26303c}td.win{background:var(--ice);color:var(--ink)}
+.carfax{background:var(--ice);border-radius:16px;padding:24px}
+.carfax h3{font-size:23px;font-weight:700;margin:0 0 8px}.carfax p{font-size:15px;color:#26303c;max-width:640px}
+.carfax .pts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:16px}
+.pt .num{width:32px;height:32px;border-radius:8px;background:var(--blue);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+.pt b{display:block;font-size:15px;margin-bottom:2px}.pt p{font-size:14px}
+.tier,.case,.phase{padding:20px 0;border-bottom:1px solid var(--line);margin-bottom:0}
+.tier h3,.case h3,.phase h3{font-size:19px;font-weight:700;margin:0 0 8px}
+.tier li,.case li{color:#26303c;padding:6px 0}
+.tier p,.case p,.phase p{color:#26303c}
+table.fit td:first-child{background:var(--ice)}
+.qa,.block{padding:20px 0;border-bottom:1px solid var(--line)}
+.qa .q{display:block;font-size:16px;font-weight:600;margin-bottom:4px}.qa p,.block p{font-size:14px;color:#26303c}
+.block h3{font-size:19px;font-weight:700;margin:0 0 8px}
+.midcta{background:var(--ice);border-radius:16px;padding:32px 24px;text-align:center}
+.midcta h3{font-size:28px;font-weight:700;margin:0 0 8px}.midcta p{font-size:15px;color:#26303c;margin:0 0 20px}
+.final{background:var(--ice);border-radius:16px;padding:32px 24px;text-align:center}
+.final h3{font-size:28px;font-weight:700;margin:0 0 8px}.final p{color:#26303c;font-size:15px;margin:0 0 20px}
+.fcard{background:var(--ice);border-radius:16px}
+#check h3{font-size:23px;font-weight:700}
+@media(max-width:640px){.phero h1{font-size:36px}.phero{padding:32px 20px 0}h3.sec{font-size:28px}td.f{width:28%}}
+
+#check *{box-sizing:border-box;margin:0;padding:0}
+#check #check{--ink:#10151c;--mut:#5a6675;--line:#e3e8ee;--blue:#005bd7;--ice:#eef7ff;--dark:#060d18}
+#check #check{font-family:"Google Sans Flex",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#fff;color:var(--ink);line-height:1.55;padding:28px 20px 32px}
+#check .wrap{max-width:640px;margin:0 auto}
+#check h2{font-size:26px;font-weight:800;letter-spacing:-.01em;line-height:1.2;margin:0 0 8px}
+#check p.sub{font-size:15px;color:var(--mut);margin:0 0 22px}
+#check .prog{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:0 0 22px}
+#check .prog i{display:block;height:100%;background:var(--blue);border-radius:3px;transition:width .25s ease}
+#check .step{display:none}
+#check .step.on{display:block}
+#check label.fl{display:block;font-size:13px;font-weight:700;color:var(--mut);margin:14px 0 6px}
+#check input{width:100%;font:inherit;font-size:16px;padding:13px 14px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+#check input:focus{outline:2px solid var(--blue);outline-offset:0;border-color:var(--blue)}
+#check .err{display:none;color:#c81e1e;font-size:13px;margin-top:5px}
+#check .err.on{display:block}
+#check .q{font-size:19px;font-weight:800;line-height:1.35;margin:0 0 16px}
+#check .opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font:inherit;font-size:15px;padding:14px 16px;margin:0 0 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:#26303c;cursor:pointer;min-height:44px}
+#check .opt:hover{border-color:var(--blue)}
+#check .opt .chip{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:var(--ice);color:var(--blue);font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+#check .btn{display:inline-block;font:inherit;font-size:16px;font-weight:700;padding:14px 22px;border:0;border-radius:8px;background:var(--dark);color:#fff;cursor:pointer;min-height:44px;margin-top:18px}
+#check .btn.blue{background:var(--blue)}
+#check .btn[disabled]{opacity:.55;cursor:default}
+#check .back{background:none;border:0;font:inherit;font-size:14px;color:var(--mut);cursor:pointer;padding:10px 0 0}
+#check .result{background:var(--ice);border-radius:16px;padding:24px 20px;text-align:left}
+#check .result h3{font-size:22px;font-weight:800;margin:0 0 8px}
+#check .result p{font-size:15px;color:#26303c}
+#check .call{display:block;margin-top:14px;font-size:15px}
+#check .call a{color:var(--blue);font-weight:700;text-decoration:none}
+#check .saved{font-size:12px;color:var(--mut);text-align:right;height:16px}
+#check .back{min-height:48px;display:inline-flex;align-items:center}
+#check .wrap{max-width:none;margin:0;padding:0}
+#check h2{font-size:28px}
+#check .result h3{font-size:23px}
+</style>
+</head>
+<body>
+
+<div class="phero">
+<img class="bg" src="https://static.wixstatic.com/media/137ddc_12df9f759f3f4b37a6770cd3caf6777b~mv2.jpg" alt="Detailed vehicle at Prime Time">
+<div class="in">
+<div class="back">‹ All Services</div>
+<h1>Dealership Detailing</h1>
+<p class="sub">&amp; Reconditioning in Raleigh &amp; the Triangle</p>
+<div class="cta"><a class="btn" href="#check">Set Up a Dealer Account</a><a class="callbtn" href="tel:+19194360143">Call (919) 436-0143</a></div>
+<p class="trustline">4.7★ on Google (600+ Reviews) · Custom Dealer Volume Pricing · CARFAX Verified Service Reporting</p>
+</div>
+</div>
+<p class="intro"><b>Keep every vehicle on your lot and in your showroom looking factory-fresh</b> — without the overhead of a full-time detail department. Prime Time Mobile Detailing partners with dealerships across Raleigh, Durham, Cary, Wake Forest, and the greater North Carolina Triangle to deliver on-site mobile or studio-grade auto detailing, paint correction, ceramic coatings, paint protection film (PPF), and window tinting.</p>
+
+<div class="wrap">
+<div class="trust"><span><b>4.7 ★</b> on Google</span><span><b>600+</b> Google reviews</span><span>Serving dealers <b>since 2016</b></span><span><b>CARFAX</b> reporting via Urable</span></div>
+
+<section>
+<h3 class="sec">Complete Lot &amp; Front-Line Protection Services</h3>
+<p class="sub">Pick the services your store needs — scope and pricing are built around your inventory.</p>
+<div class="cards">
+<div class="card"><img src="https://static.wixstatic.com/media/137ddc_db014449591f4948a6d516730fac9cb2~mv2.jpg" alt="Detailed Porsche on the lot"><div class="in"><b>Lot &amp; Showroom Auto Detailing</b><p>Interior sanitization, steam cleaning, stain extraction, and exterior hand washes for new arrivals, trade-ins, and showroom displays.</p></div></div>
+<div class="card"><img src="https://static.wixstatic.com/media/137ddc_15abeeb8108045689fef933650f83053~mv2.jpg" alt="Machine polishing a Porsche hood"><div class="in"><b>Paint Correction</b><p>Single- and multi-stage machine polishing that removes swirl marks, light scratches, oxidation, and wash marring.</p></div></div>
+<div class="card"><img src="https://static.wixstatic.com/media/137ddc_6100e34ec0c9449c94bef9302a2e4180~mv2.jpg" alt="Ceramic coated Lamborghini"><div class="in"><b>Ceramic Coatings</b><p>Long-term hydrophobic protection against NC pollen, road grime, and UV rays — while enhancing resale appeal.</p></div></div>
+<div class="card"><img src="https://static.wixstatic.com/media/137ddc_d8f477b613414b7dbee30dcb7f855e9a~mv2.jpg" alt="Matte paint protection film close-up"><div class="in"><b>Paint Protection Film (PPF)</b><p>Self-healing clear film on high-impact areas — bumpers, hoods, fenders, mirrors — against rock chips in test drives and transport.</p></div></div>
+<div class="card"><img src="https://static.wixstatic.com/media/137ddc_b6797952303c4b25b235f997f6a75f83~mv2.jpg" alt="Tinted sedan at Prime Time"><div class="in"><b>Window Tinting</b><p>High-heat-rejection carbon and ceramic films that keep cabins cool in NC summers and boost front-line curb appeal.</p></div></div>
+</div>
+</section>
+
+<section>
+<h3 class="sec">Front-Line Ready, Faster</h3>
+<p class="sub">Prepared cars list sooner and sell with documented value. From the Prime Time case studies:</p>
+<div class="band">
+<div class="bars">
+<div class="bar-row"><span class="who">Typical in-house recon</span><div class="bar-track"><div class="bar-fill slow"></div></div><span class="val">5–7 days</span></div>
+<div class="bar-row"><span class="who">Prime Time partnership</span><div class="bar-track"><div class="bar-fill fast"></div></div><span class="val">48 hours</span></div>
+</div>
+<div class="stats">
+<div class="stat"><div class="n">$1,200+</div><div class="l">added average front-end gross on protected units (Cary luxury dealer)</div></div>
+<div class="stat"><div class="n">24–48 hrs</div><div class="l">priority studio turnaround for Tier 1 On-Demand partners</div></div>
+<div class="stat"><div class="n">15+ / mo</div><div class="l">vehicles a month qualifies your store as a Dedicated Lot Partner</div></div>
+</div>
+</div>
+</section>
+
+<section>
+<h3 class="sec">Side by Side</h3>
+<table>
+<tr><th>Feature</th><th>In-House Detail Department</th><th>Prime Time Partnership</th></tr>
+<tr><td class="f">Staffing &amp; Overhead</td><td>Hiring, training, payroll, benefits, and turnover costs are on you.</td><td class="win">Our experienced team handles the work—zero added headcount.</td></tr>
+<tr><td class="f">Equipment &amp; Supplies</td><td>You purchase and maintain machines, chemicals, and coatings.</td><td class="win">Commercial-grade tools, water/power (mobile), and pro coatings included.</td></tr>
+<tr><td class="f">Quality &amp; Consistency</td><td>Results vary depending on technician experience and rush times.</td><td class="win">Standardized, repeatable showroom quality on every vehicle.</td></tr>
+<tr><td class="f">Inventory Spikes</td><td>Backlogs build up during peak sales months or staff absences.</td><td class="win">Scalable mobile and studio capacity built around your lot volume.</td></tr>
+<tr><td class="f">High-Margin Add-Ons</td><td>PPF, window tint, and ceramics usually require separate vendors.</td><td class="win">Detailing, paint correction, ceramic coating, PPF, and tint under one partner.</td></tr>
+<tr><td class="f">Vehicle History Value</td><td>Internal wash bays rarely document reconditioning for buyers.</td><td class="win"><b>Official CARFAX reporting via Urable</b> adds verified value to every VIN.</td></tr>
+</table>
+</section>
+
+<section>
+<div class="carfax">
+<h3>Boost Resale Value with CARFAX Verified Service Reporting</h3>
+<p>Every service we perform—from full detailing and paint correction to ceramic coatings, PPF, and window tint—can be officially registered to the vehicle’s CARFAX History Report through Urable.</p>
+<div class="pts">
+<div class="pt"><div class="num">1</div><b>Higher Buyer Confidence</b><p>Documented proof of professional care, right on the CARFAX report.</p></div>
+<div class="pt"><div class="num">2</div><b>Stronger Front-End Gross</b><p>Verified coatings and PPF give your team documented value at the desk.</p></div>
+<div class="pt"><div class="num">3</div><b>Seamless VIN Tracking</b><p>Each VIN scanned at check-in, tied automatically to your inventory.</p></div>
+</div>
+</div>
+</section>
+
+
+
+<section>
+<h3 class="sec">Is Prime Time the Right Partner for Your Dealership?</h3>
+<p class="lede">We believe the best B2B partnerships start with complete transparency. Here is a quick look at the dealerships we deliver the strongest ROI for—and when another vendor might be a better fit.</p>
+<table class="fit">
+<tr><th>Good Fit (We thrive together if…)</th><th>Not a Fit (We might struggle if…)</th></tr>
+<tr><td><b>Volume &amp; Consistency:</b> You move 30+ vehicles a month and need reliable weekly lot reconditioning or front-line prep.</td><td><b>One-Off Emergencies:</b> You only call an outside vendor once a quarter when your wash bay floods or someone quits.</td></tr>
+<tr><td><b>Value-Driven Sales:</b> Your F&amp;I or sales team wants high-margin add-ons (Ceramic, PPF, Tint) backed by official CARFAX documentation.</td><td><b>Lowest-Bid Shopping:</b> You are strictly looking for a $25 “splash-and-dash” lot wash with zero paint care.</td></tr>
+<tr><td><b>Space or Staffing Bottlenecks:</b> Your internal detail bay is backed up, delaying front-line readiness and costing you holding days.</td><td><b>Full In-House Capacity:</b> You already employ a fully staffed, certified team handling PPF, tint, and paint correction on-site.</td></tr>
+<tr><td><b>Triangle Location:</b> Your rooftop is located within our Raleigh, Durham, Cary, Wake Forest, or greater Triangle service radius.</td><td><b>Outside Service Area:</b> Your dealership is located outside central North Carolina (e.g., Charlotte or Wilmington).</td></tr>
+</table>
+</section>
+
+<section>
+<h3 class="sec">Dealership Partnership Tiers &amp; Expectations</h3>
+<p class="lede">We structure our dealer accounts around predictable volume and clear turnaround expectations—no hidden fees or rigid corporate red tape.</p>
+<div class="tier">
+<h3>Tier 1: On-Demand Studio Partner (No Monthly Minimum)</h3>
+<ul>
+<li><b>Best for:</b> Independent dealers, luxury/specialty lots, and franchise stores needing overflow support.</li>
+<li><b>How it works:</b> Drop off or shuttle vehicles to our Raleigh studio for PPF, ceramic coatings, window tint, or paint correction.</li>
+<li><b>Perks:</b> Preferred wholesale dealer pricing, 24–48 hour priority turnaround, and VIN-verified CARFAX reporting via Urable.</li>
+</ul>
+</div>
+<div class="tier">
+<h3>Tier 2: Dedicated Lot Partner (15+ Vehicles / Month)</h3>
+<ul>
+<li><b>Best for:</b> Franchise and high-volume independent dealerships looking to eliminate recon backlogs.</li>
+<li><b>How it works:</b> Scheduled weekly on-site mobile detailing days at your rooftop, plus priority studio access for tint and PPF.</li>
+<li><b>Perks:</b> Locked-in volume tier discounts, dedicated account manager, pre-loaded front-line protection options, and automated CARFAX logging on every VIN.</li>
+</ul>
+</div>
+<div class="tier">
+<h3>Territory &amp; Brand Commitment</h3>
+<p style="font-size:15px;color:#26303c">We limit active weekly on-site partnerships per mile radius in Raleigh, Cary, and Durham to guarantee our crews never miss your front-line deadlines.</p>
+</div>
+</section>
+
+<section>
+<h3 class="sec">How Triangle Dealerships Use Prime Time</h3>
+<div class="case">
+<h3>Case Study 1: Franchise Pre-Owned Department (Raleigh, NC)</h3>
+<ul>
+<li><b>The Challenge:</b> Trade-ins were sitting 5–7 days waiting on an understaffed internal wash bay, delaying online listings and costing holding fees.</li>
+<li><b>The Prime Time Setup:</b> Two scheduled mobile team days per week on-site for full interior/exterior reconditioning and single-stage paint enhancement, with every VIN logged to CARFAX via Urable.</li>
+<li><b>The Result:</b> Cut front-line recon time down to <b>48 hours</b> and eliminated overtime payroll in the detail department.</li>
+</ul>
+</div>
+<div class="case">
+<h3>Case Study 2: Independent Luxury &amp; Performance Dealer (Cary, NC)</h3>
+<ul>
+<li><b>The Challenge:</b> High-end buyers demanded paint perfection and rock-chip protection, and the dealer wanted documented proof of care to stand out from competitors.</li>
+<li><b>The Prime Time Setup:</b> Wholesale studio partnership for multi-stage paint correction, front-clip PPF, and ceramic coatings on incoming inventory—each registered on the vehicle’s CARFAX report.</li>
+<li><b>The Result:</b> Added <b>$1,200+ in average front-end gross</b> on protected units while giving sales reps a verified CARFAX protection badge to show buyers.</li>
+</ul>
+</div>
+</section>
+<section>
+<div class="midcta">
+<h3>Your Recon Time Is a Choice</h3>
+<p>5–7 days in-house, or 48 hours with a partner. See which tier fits your store.</p>
+<a class="btn" href="#check">Take the 60-Second Partnership Check</a>
+</div>
+</section>
+
+
+<section>
+<h3 class="sec">What Getting Started Looks Like (30-60-90 Day Roadmap)</h3>
+<p class="lede">Switching or adding a reconditioning partner shouldn’t disrupt your sales floor. Here is how we roll out a new dealership account:</p>
+<div class="phase">
+<h3>Days 1–30: Lot Audit &amp; Pilot Batch</h3>
+<ul>
+<li>15-minute walkthrough with your Used Car Manager or Recon Director to align on quality standards and bottlenecks.</li>
+<li>Set up your wholesale billing account and Urable CARFAX VIN-reporting workflow.</li>
+<li>Complete a pilot batch of 5–10 vehicles to dial in checklists and turnaround times.</li>
+</ul>
+</div>
+<div class="phase">
+<h3>Days 31–60: Weekly Cadence &amp; F&amp;I Alignment</h3>
+<ul>
+<li>Lock in recurring on-site mobile days or studio shuttle schedules.</li>
+<li>Train your sales and F&amp;I managers on how to pitch CARFAX-verified Ceramic Coatings, PPF, and Window Tint to retail buyers.</li>
+</ul>
+</div>
+<div class="phase">
+<h3>Days 61–90: Volume Optimization &amp; Review</h3>
+<ul>
+<li>Review average turnaround times, cost-per-car metrics, and F&amp;I attachment rates.</li>
+<li>Adjust monthly tier pricing and crew allocation to match seasonal inventory spikes.</li>
+</ul>
+</div>
+</section>
+
+
+
+<section>
+<div class="cards">
+<div class="card"><img src="https://static.wixstatic.com/media/137ddc_dfdefa32521f456084eb57e7da1a4e44~mv2.jpg" alt="Red Tesla detailed on the lot"><div class="in"><b>Front-Line Ready</b><p>Trade-ins and pre-owned inventory detailed, corrected, and photo-ready.</p></div></div>
+<div class="card"><img src="https://static.wixstatic.com/media/137ddc_59ae9d76af3e42379e3cb517671691cc~mv2.jpg" alt="Black Porsche in the Prime Time studio"><div class="in"><b>Studio-Grade Work</b><p>PPF, ceramic coatings, tint, and multi-stage correction at our Raleigh studio.</p></div></div>
+<div class="card"><img src="https://static.wixstatic.com/media/137ddc_c761e303871143b5a086272c02cbb85f~mv2_d_4032_3024_s_4_2.jpg" alt="Prime Time mobile unit beside an RV"><div class="in"><b>On Your Lot</b><p>Fully self-contained mobile units — scheduled detail days at your rooftop.</p></div></div>
+</div>
+</section>
+
+
+
+<section>
+<h3 class="sec">Dealership FAQs</h3>
+<div class="qa"><b class="q">How does dealership pricing work?</b>
+<p>We build custom volume pricing around your store’s monthly inventory, turnaround expectations, and service mix. Contact us to schedule a quick lot walkthrough or consultation.</p></div>
+<div class="qa"><b class="q">Can you work on-site at our dealership or at your Raleigh studio?</b>
+<p>Both. Our fully equipped mobile units come directly to your dealership lot for efficient, zero-transport turnaround, and our Raleigh studio is available for specialized PPF, window tint, and multi-stage paint correction jobs.</p></div>
+<div class="qa"><b class="q">Do you log dealership services on CARFAX?</b>
+<p>Yes. Using Urable’s direct CARFAX integration, we scan the vehicle’s VIN and register eligible detailing, paint correction, ceramic coating, PPF, and window tint services straight to the vehicle’s CARFAX report.</p></div>
+<div class="qa"><b class="q">Can we offer Ceramic Coating, PPF, or Window Tint as customer add-ons?</b>
+<p>Yes. Many partner dealerships pre-install protection packages on front-line inventory or offer our ceramic coatings, PPF, and window tint as F&amp;I upgrades for buyers.</p></div>
+<div class="qa"><b class="q">What areas of North Carolina do you serve?</b>
+<p>Based in Raleigh, we serve dealerships across Wake, Durham, Johnston, and Orange counties—including Raleigh, Cary, Durham, Apex, Wake Forest, Garner, and Knightdale.</p></div>
+</section>
+
+<section>
+<h3 class="sec">Add-On Block for Service Pages</h3>
+<p style="font-size:15px;color:var(--mut);margin:0 0 14px">For Detailing, Paint Correction, Ceramic Coating, PPF, and Window Tint pages.</p>
+<div class="block">
+<h3>Documented on CARFAX for Maximum Resale Value</h3>
+<p>At Prime Time Mobile Detailing, we don’t just protect and restore your vehicle—we document it. Through our integration with <b>Urable</b>, we scan your VIN and register your <b>[Detailing / Paint Correction / Ceramic Coating / Paint Protection Film / Window Tinting]</b> service directly onto your official <b>CARFAX Vehicle History Report</b>. Whether you keep your vehicle for years or trade it in down the road in North Carolina, verified maintenance and protection records help protect your investment and boost resale value.</p>
+</div>
+</section>
+
+<section>
+<h3 class="sec">Main Website FAQ Additions</h3>
+<div class="qa"><b class="q">Does Prime Time Mobile Detailing report services to CARFAX?</b>
+<p>Yes! Using Urable, we scan your vehicle’s VIN and register completed services—including auto detailing, paint correction, ceramic coatings, paint protection film (PPF), and window tinting—directly to your vehicle’s official CARFAX History Report.</p></div>
+<div class="qa"><b class="q">Why does having detailing, PPF, ceramic coating, or tint on my CARFAX matter?</b>
+<p>Documented professional care proves to future buyers and dealerships that your vehicle was properly maintained and protected against North Carolina sun, pollen, and road debris, helping preserve your vehicle’s trade-in and resale value.</p></div>
+<div class="qa"><b class="q">Do you offer mobile service or a physical shop in North Carolina?</b>
+<p>We offer both! Our mobile detailing units serve Raleigh, Durham, Cary, and the surrounding Triangle at your home or office, while our Raleigh studio provides a climate-controlled environment for precision services like PPF, window tinting, and multi-stage paint correction.</p></div>
+</section>
+
+
+<section id="check">
+<div class="fcard">
+
+<h2>60-Second Dealership Partnership Check</h2>
+<p class="sub">Answer 5 quick questions to see which Prime Time dealer tier matches your store’s volume and goals.</p>
+<div class="prog"><i id="bar" style="width:8%"></i></div>
+
+<!-- STEP 0: lead capture -->
+<div class="step on" id="s0">
+<form id="cform" autocomplete="on">
+<label class="fl" for="cf-name">First name</label>
+<input id="cf-name" name="given-name" autocomplete="given-name" placeholder="First name">
+<p class="err" id="err-name">Please add your first name.</p>
+<label class="fl" for="cf-email">Email</label>
+<input id="cf-email" name="email" type="email" autocomplete="email" placeholder="Email">
+<p class="err" id="err-email">Please add a valid email.</p>
+<label class="fl" for="cf-phone">Phone</label>
+<input id="cf-phone" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="Phone">
+<p class="err" id="err-phone">Please add your phone number.</p>
+<button class="btn blue" type="submit" id="go">Start the check</button>
+</form>
+</div>
+
+<!-- QUIZ -->
+<div class="step" id="sq">
+<p class="q" id="qtext"></p>
+<div id="opts"></div>
+<button class="back" id="backb" type="button">← Back</button>
+</div>
+
+<!-- RESULT -->
+<div class="step" id="sr">
+<div class="result">
+<h3 id="rtitle"></h3>
+<p id="rbody"></p>
+<button class="btn blue" id="cta" type="button"></button>
+<span class="call">or call <a href="tel:+19194360143">(919) 436-0143</a></span>
+</div>
+</div>
+
+<p class="saved" id="saved"></p>
+
+</div>
+</section>
+
+<section>
+<div class="final">
+<h3>See Which Tier Fits Your Store</h3>
+<p>Five questions, sixty seconds — your tier and next step, instantly.</p>
+<a class="btn" href="#check">Take the 60-Second Partnership Check</a>
+</div>
+</section>
+
+</div>
+<script>
+function report(){var h=document.documentElement.scrollHeight;parent.postMessage({type:'ptmd-resize',source:'ptmd-dealer-dir',height:h},'*')}
+window.addEventListener('load',report);window.addEventListener('resize',report);
+if(window.ResizeObserver)new ResizeObserver(report).observe(document.body);
+</script>
+<script>
+var API='https://ptmd-master-booking-preview.ryandennie.workers.dev';
+var S={name:'',email:'',phone:'',sessionId:'',token:'',revision:0,answers:{},sent:false};
+var QS=[
+ {k:'q1_volume',q:'How many pre-owned or new vehicles does your rooftop retail per month?',o:[['A','Under 25 vehicles',0],['B','25–75 vehicles',1],['C','75+ vehicles',2]]},
+ {k:'q2_bottleneck',q:'What is your biggest reconditioning bottleneck right now?',o:[['A','Turnaround speed—cars sit too long waiting to get front-line ready',1],['B','Finding reliable, skilled detailers without payroll headaches',1],['C','Increasing front-end gross with high-margin protection packages (PPF, Ceramics, Tint)',2],['D','We don’t have a bottleneck; just comparing vendor pricing',0]]},
+ {k:'q3_bay',q:'Do you have dedicated indoor bay space with power and water for on-site work?',o:[['A','Yes, we have covered/indoor bay space available',1],['B','No, we need a fully self-contained mobile unit on our lot',1],['C','No, we prefer to shuttle vehicles to your Raleigh studio',0]]},
+ {k:'q4_addons',q:'Are you looking to offer Ceramic Coatings, PPF, or Window Tint to buyers?',o:[['A','Yes—we want pre-loaded front-line packages or F&I menu add-ons',2],['B','Maybe later, right now we just need core detailing and paint correction',1],['C','No, we only need basic wash/vac services',0]]},
+ {k:'q5_carfax',q:'How important is verified CARFAX service reporting (via Urable) to your used car team?',o:[['A','Very important—it helps justify pricing and builds buyer trust',2],['B','Nice to have, though not our top priority',1],['C','Not important to our sales process',0]]}
+];
+var RESULTS={
+ A:{t:'You’re an Ideal Premier Partner',b:'Your inventory volume and focus on front-line gross make you a strong match for a dedicated Prime Time partnership. You qualify for custom volume tier pricing, priority mobile scheduling, F&I protection packages, and full CARFAX reporting via Urable.',cta:'Schedule a 15-Minute Lot Walkthrough'},
+ B:{t:'You’re a Great Fit for On-Demand Studio Service',b:'A full-time on-lot crew might be more than you need right now, but our Raleigh studio is built for stores like yours. Send your specialty trade-ins, multi-stage paint corrections, PPF, and tint jobs to us with fast dealer turnaround and CARFAX logging.',cta:'Request Our Dealer Rate Sheet'}
+};
+var qi=-1;
+function $(id){return document.getElementById(id)}
+function report(){var h=document.documentElement.scrollHeight;parent.postMessage({type:'ptmd-resize',source:'ptmd-dealer-check',height:h},'*')}
+function uuid(){if(typeof crypto!=='undefined'&&crypto.randomUUID)return crypto.randomUUID();return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,function(c){var r=Math.random()*16|0;return(c==='x'?r:(r&0x3|0x8)).toString(16)})}
+function show(id){['s0','sq','sr'].forEach(function(x){$(x).classList.toggle('on',x===id)});report()}
+function bar(p){$('bar').style.width=p+'%'}
+function clean(v){return String(v||'').replace(/[<>]/g,'').trim().slice(0,1200)}
+function snapshot(){var rows=[{key:'source',label:'Source',value:'Dealership Partnership Check'}];
+ rows.push({key:'phone',label:'Phone',value:clean(S.phone)});
+ QS.forEach(function(x){var a=S.answers[x.k];if(a)rows.push({key:x.k,label:x.q,value:a.letter+') '+a.text})});
+ if(S.result)rows.push({key:'result',label:'Result',value:S.result==='A'?'Ideal Premier Partner':'On-Demand Studio Service'});
+ return rows}
+function ensureLead(){if(S.token)return Promise.resolve(S.token);
+ if(!S.sessionId)S.sessionId=uuid();
+ return fetch(API+'/api/booking-sessions',{method:'POST',headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({tenantId:'ptmd',sessionId:S.sessionId,firstName:S.name,email:S.email,phone:S.phone||'',consent:false,reminderEmailOptIn:false})})
+ .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
+ .then(function(x){if(!x.ok||!x.j||x.j.status!=='SAVED'||!x.j.resumeToken)throw new Error('lead');S.token=x.j.resumeToken;$('saved').textContent='Saved';return S.token})}
+function sync(){if(!S.token)return Promise.resolve(false);
+ S.revision+=1;
+ return fetch(API+'/api/booking-answers',{method:'PATCH',keepalive:true,headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({tenantId:'ptmd',sessionId:S.sessionId,token:S.token,formId:'dealership-check',formVersion:'2026-12-27.1',revision:S.revision,answers:snapshot()})})
+ .then(function(r){if(r.ok)$('saved').textContent='Saved';return r.ok}).catch(function(){return false})}
+$('cform').addEventListener('submit',function(e){e.preventDefault();
+ S.name=clean($('cf-name').value);S.email=clean($('cf-email').value);S.phone=clean($('cf-phone').value);
+ var ok=true;
+ $('err-name').classList.toggle('on',!(ok=!!S.name&&ok));
+ $('err-email').classList.toggle('on',!(ok=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(S.email)&&ok));
+ $('err-phone').classList.toggle('on',!(ok=S.phone.replace(/\D/g,'').length>=7&&ok));
+ if(!ok)return;
+ $('go').disabled=true;$('go').textContent='Starting…';
+ ensureLead().then(function(){return sync()}).catch(function(){}).then(function(){$('go').disabled=false;$('go').textContent='Start the check';qi=0;ask()});
+});
+function ask(){var x=QS[qi];show('sq');bar(20+qi*15);
+ $('qtext').textContent=(qi+1)+'. '+x.q;
+ var box=$('opts');box.innerHTML='';
+ x.o.forEach(function(o){var b=document.createElement('button');b.type='button';b.className='opt';
+  b.innerHTML='<span class="chip">'+o[0]+'</span><span></span>';b.lastChild.textContent=o[1];
+  b.addEventListener('click',function(){S.answers[x.k]={letter:o[0],text:o[1],pts:o[2]};
+   if(qi<QS.length-1){qi++;sync();ask()}else{finish()}});box.appendChild(b)});
+ $('backb').style.visibility=qi===0?'visible':'visible';report()}
+$('backb').addEventListener('click',function(){if(qi>0){qi--;ask()}else{show('s0');bar(8)}});
+function finish(){var pts=0;QS.forEach(function(x){var a=S.answers[x.k];if(a)pts+=a.pts});
+ S.result=pts>=6?'A':'B';var r=RESULTS[S.result];
+ $('rtitle').textContent=r.t;$('rbody').textContent=r.b;$('cta').textContent=r.cta;
+ bar(100);show('sr');sync()}
+$('cta').addEventListener('click',function(){if(S.sent)return;var b=$('cta');b.disabled=true;b.textContent='Sending…';
+ var lines=['Dealership Partnership Check — result: '+(S.result==='A'?'Ideal Premier Partner':'On-Demand Studio Service')];
+ QS.forEach(function(x){var a=S.answers[x.k];if(a)lines.push(x.q+' '+a.letter+') '+a.text)});
+ lines.push('Requested: '+RESULTS[S.result].cta);
+ var msg=lines.join('\n');
+ var send=function(){return fetch(API+'/api/booking-messages/quote-confirmation-v1',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({tenantId:'ptmd',sessionId:S.sessionId,token:S.token,requestId:uuid(),service:'Dealership Partnership Check',message:msg,emailTemplate:'homepage-quote-v1'})})};
+ ensureLead().then(function(){return sync()}).then(send).then(function(r){if(r&&r.ok){S.sent=true;b.textContent='Request received — we’ll be in touch.'}else{b.disabled=false;b.textContent=RESULTS[S.result].cta}})
+ .catch(function(){b.disabled=false;b.textContent=RESULTS[S.result].cta})});
+window.addEventListener('load',report);window.addEventListener('resize',report);
+</script>
+</body>
+</html>
