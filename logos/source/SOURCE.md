@@ -4,6 +4,7 @@ The one source for the profiles rail. The page is a reflection of the
 catalog here — never the reverse.
 
 - Asset paths were root-absolute (`/assets/...`) on the old host and broke under the repo subpath; made relative on 2026-12-28. The files themselves were always in the repo.
+- **Intended behaviour (Ryan, 2026-12-28):** the links stay behind the logos — in the catalog and in the markup — but users cannot click them. Anchors carry `pointer-events:none` and no keyboard focus. Display-only for now.
 - 12 platforms, 11 linked. Every link checked 2026-12-28 and recorded in
   `profiles-source.json` (Yelp, BBB and LinkedIn bot-wall scripted checks;
   their listings are verified in the Business Connections document).
