@@ -183,7 +183,7 @@ function answerSnapshot(){const rows=[['source','Source','Get a quote chatbot']]
  add('condition','Inside',S.condition);add('quality','Quality choice',S.quality);
  add('addons','Add-ons',S.addons);add('timing','Timing',S.timing);
  add('followup','Follow up',S.followup);add('location','Location',S.location);
- add('note','Note',S.note);
+ add('note','Note',S.note);add('coupon','Coupon code',S.coupon);
  if(S.done&&S.vehicle&&S.condition&&S.quality)add('quote','Preliminary quote range',assess().range);
  return rows.map(([key,label,value])=>({key,label,value}))}
 function ensureLead(){if(S.token)return Promise.resolve(S.token);
@@ -279,10 +279,12 @@ if(typeof window!=='undefined'&&window.addEventListener)window.addEventListener(
    link that sent them to the website. */
 let SITE_SESSION='';const W2SENT={};
 function ptmdW2(type,extra){if(!SITE_SESSION||W2SENT[type])return;W2SENT[type]=1;
- fetch('https://ptmd-intelligence.ryandennie.workers.dev/v1/journey/event',{method:'POST',keepalive:true,
+ const f=fetch('https://ptmd-intelligence.ryandennie.workers.dev/v1/journey/event',{method:'POST',keepalive:true,
   headers:{'Content-Type':'application/json'},
   body:JSON.stringify({sessionId:SITE_SESSION,type,page:location.pathname,
-   data:Object.assign({formSession:S.sessionId||'',email:S.email||''},extra||{})})}).catch(()=>{})}
+   data:Object.assign({formSession:S.sessionId||'',email:S.email||''},extra||{})})});
+ if(type==='quote_sent')f.then(r=>r.json()).then(j=>{if(j&&j.depositToken){S.depositToken=j.depositToken;autosave()}}).catch(()=>{});
+ else f.catch(()=>{})}
 if(typeof window!=='undefined'&&window.addEventListener)window.addEventListener('message',e=>{
  if(e.data&&e.data.type==='ptmd.site.session'&&/^[a-f0-9-]{16,80}$/i.test(e.data.sessionId||'')){
   SITE_SESSION=e.data.sessionId;if(S.token)ptmdW2('lead_created')}});
@@ -361,11 +363,15 @@ function zip(back){if(!back)enter(9,zip);say('Where should we come to? ZIP code,
 function anything(back){if(!back)enter(10,anything);say('Anything else?');
  step.innerHTML=`<textarea id=a rows=3 placeholder="Anything else… (optional)">${esc(S.note)}</textarea><button class="btn" id=go>See my quote</button>`;
  const ai=document.getElementById('a');ai.oninput=()=>{S.note=ai.value;autosave()};
- document.getElementById('go').onclick=()=>{S.note=ai.value.trim();event('lead_updated',{note:!!S.note});if(S.note)say(S.note,true);enter(10,summary);summary()}}
+ document.getElementById('go').onclick=()=>{S.note=ai.value.trim();event('lead_updated',{note:!!S.note});if(S.note)say(S.note,true);enter(10,coupon);coupon()}}
+function coupon(back){if(!back)enter(10,coupon);say('Do you have a coupon code?');
+ step.innerHTML=`<div class=chips><button class=chip id=cno>No</button><button class=chip id=cyes>Yes</button></div><div id=codewrap></div>`;
+ document.getElementById('cno').onclick=()=>{S.coupon='';event('lead_updated',{coupon:false});say('No',true);enter(10,summary);summary()};
+ document.getElementById('cyes').onclick=()=>{say('Yes',true);const w=document.getElementById('codewrap');w.innerHTML=`<input id=cc placeholder="Coupon code" autocomplete="off" value="${esc(S.coupon)}"><button class="btn" id=go>Continue</button>`;const inp=document.getElementById('cc');inp.focus();document.getElementById('go').onclick=()=>{S.coupon=inp.value.trim().toUpperCase();event('lead_updated',{coupon:S.coupon||false});if(S.coupon)say(S.coupon,true);enter(10,summary);summary()}}}
 function quotePlain(value){return String(value??'').replace(/[<>]/g,c=>c==='<'?'‹':'›').replace(/[\x00-\x09\x0b\x0c\x0e-\x1f\x7f]/g,' ')}
 function quoteHTML(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 let finalQuoteFlight=false;
-function summary(back){showStep(10);document.getElementById('prog').textContent='Your quote';S.done=true;S.progress=10;clearTimeout(idleTimer);
+function summary(back){showStep(10);document.getElementById('prog').textContent='Your Custom Quote Summary';S.done=true;S.progress=10;clearTimeout(idleTimer);
  const prev=S.finalQuote?.sessionId===S.sessionId?S.finalQuote:null;
  if(!prev)noteStatus('Quote ready — waiting for Request quote tap.');
  const A=assess(),svc=S.service.join(', '),cond=S.condition.join(', '),add=(S.addons||[]).filter(a=>a!=='None / not now').join(', '),fol=S.followup.join(', ');
@@ -373,11 +379,12 @@ function summary(back){showStep(10);document.getElementById('prog').textContent=
  if(add)lines.push('Add: '+add+'.');
  lines.push('My standard: '+S.quality+'.','Quote range: '+A.range+'.','Timing: '+S.timing+'. Follow up: '+fol+'.','Location: '+S.location+'.');
  if(S.note)lines.push(S.note);
- if(S.vehicle[3]!==null)lines.push('My quote is valid with 25% off auto detailing — code WINTER at checkout.');
+ if(S.coupon)lines.push('Coupon code: '+S.coupon+'.');
  lines.push('Please send my final quote and follow up shortly.');
  const text=quotePlain(lines.join('\n')),service=quotePlain(svc).trim();
- if(!back)event('quote_summary',{price:A.quote});say('Your quote:');
- step.innerHTML=`<div class=sum><div class=s-head>${quoteHTML(S.name)} · ${quoteHTML(S.vehicle[1])}</div><div class=s-line>${quoteHTML(svc)}</div><div class=s-line>Inside: ${quoteHTML(cond)}</div>${add?'<div class=s-line>Add: '+quoteHTML(add)+'</div>':''}<div class=s-line>Your standard: ${quoteHTML(S.quality)}</div><div class=range>${quoteHTML(A.range)}</div><div class=s-line>${quoteHTML(S.timing)} · ${quoteHTML(S.location)}</div>${S.note?'<div class=s-line>'+quoteHTML(S.note)+'</div>':''}${S.vehicle[3]!==null?'<div class=s-winter>Valid with 25% off auto detailing — code WINTER at checkout.</div>':''}<div class=s-exact>Exact price confirmed after photos.</div></div>
+ if(!back)event('quote_summary',{price:A.quote});say('Your Custom Quote Summary:');
+ step.innerHTML=`<div class=sum><div class=s-head>${quoteHTML(S.name)} · ${quoteHTML(S.vehicle[1])}</div><div class=s-line>${quoteHTML(svc)}</div><div class=s-line>Inside: ${quoteHTML(cond)}</div>${add?'<div class=s-line>Add: '+quoteHTML(add)+'</div>':''}<div class=s-line>Your standard: ${quoteHTML(S.quality)}</div><div class=range>${quoteHTML(A.range)}</div><div class=s-line>${quoteHTML(S.timing)} · ${quoteHTML(S.location)}</div>${S.note?'<div class=s-line>'+quoteHTML(S.note)+'</div>':''}${S.coupon?'<div class=s-line>Coupon: '+quoteHTML(S.coupon)+'</div>':''}<div class=s-exact>Exact price confirmed after photos.</div></div>
+ <p class="hint" style="text-align:center;margin-top:12px">Our team will review your request and send you a final quote and a link to secure your priority booking.</p>
  <button class="btn blue" type="button" id="request">Request a final quote</button>
  <div id="quote-text"></div>
  <p class="hint" id="quote-status" role="status" style="text-align:center;margin-top:10px">Request a final quote and we'll follow up shortly.</p>`;
@@ -385,7 +392,7 @@ function summary(back){showStep(10);document.getElementById('prog').textContent=
  if(prev)document.getElementById('back').hidden=true;
  function showSent(){
   status.textContent='';
-  document.getElementById('prog').textContent='Your quote · Sent';
+  document.getElementById('prog').textContent='Custom Quote Summary · Sent';
   request.disabled=false;
   request.textContent='Click to text us';
   request.onclick=()=>{const sms=document.createElement('a');sms.href='sms:+19194360143?&body='+encodeURIComponent(text+'\nGet a faster quote. Add a few photos or a video.');sms.hidden=true;mount.appendChild(sms);sms.click();sms.remove()};
@@ -427,7 +434,7 @@ function summary(back){showStep(10);document.getElementById('prog').textContent=
      status.textContent='We haven’t confirmed delivery. Tap Request a final quote to retry the same request.';return;
     }
     if(result.sheetConfirmed!==true){attempt.status='sheet_pending';autosave();status.textContent='';return;}
-    attempt.status='sent';ptmdW2('quote_sent',{name:(S.name||'').split(' ')[0],vehicle:(S.vehicle&&S.vehicle[1])||'',service:(S.service||[]).join(', '),range:(assess()||{}).range||'',summary:answerSnapshot().filter(r=>['vehicle','service','condition','quality','addons','timing','location'].includes(r.key)).map(r=>[r.label,r.value])});noteStatus('Quote sent — Urable, email and backup confirmed.');showSent();
+    attempt.status='sent';ptmdW2('quote_sent',{name:(S.name||'').split(' ')[0],vehicle:(S.vehicle&&S.vehicle[1])||'',service:(S.service||[]).join(', '),range:(assess()||{}).range||'',summary:answerSnapshot().filter(r=>['vehicle','service','condition','quality','addons','timing','location','coupon'].includes(r.key)).map(r=>[r.label,r.value])});noteStatus('Quote sent — Urable, email and backup confirmed.');showSent();
    }catch{status.textContent='We haven’t confirmed delivery. Tap Request a final quote to retry the same request.';}
    finally{finalQuoteFlight=false;if(attempt.status!=='sent'){request.disabled=false;request.textContent='Request a final quote';}}
   })();
