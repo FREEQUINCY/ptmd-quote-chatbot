@@ -71,7 +71,7 @@ e.preventDefault();e.stopImmediatePropagation();if(wrapper)parent.location.assig
 .review-expand{display:block;width:max-content;max-width:100%;margin-top:4px;padding:4px 0;border:0;background:none;color:#bbbcc2;font:inherit;font-size:12px;cursor:pointer}
 .review-expand[hidden]{display:none}
 .review-expand:focus-visible{outline:2px solid #aacaff;outline-offset:2px}
-</style><style id="ptmd-reviews-restored-top">.frame{grid-template-rows:auto minmax(0,1fr) auto}
+</style><style id="ptmd-reviews-restored-top">html,body{height:100%;overflow:hidden}.frame{grid-template-rows:auto minmax(0,1fr) auto}
 .reviews-top{min-width:0;background:#0a0a0d;border-bottom:1px solid var(--line);padding:10px clamp(16px,4vw,25px) 9px}
 .summary{display:flex;align-items:center;justify-content:center;gap:7px;min-height:26px;white-space:nowrap;font-size:13px;font-weight:400}
 .summary-stars{color:#f5b301;letter-spacing:1px;font-size:15px}
@@ -127,10 +127,7 @@ e.preventDefault();e.stopImmediatePropagation();if(wrapper)parent.location.assig
 .reviews-top .filter-row{width:max-content;max-width:100%;margin-inline:auto}
 .reviews-top #review-topics{flex:0 1 auto}
 </style></head>
-<body><main class="frame"><header class="reviews-top" aria-label="Review summary and filters">
- <div class="summary" aria-label="Google review rating 4.7 out of 5, more than 600 reviews">
-   <div class="summary-pill"><span class="summary-google" aria-hidden="true"></span><span>Google</span><strong>4.7/5</strong><span class="summary-stars" aria-hidden="true">★★★★★</span><span>(600+)</span><sup><a href="/source/#reviews" aria-label="Source for the Google review rating and count">1</a></sup></div>
- </div>
+<body><main class="frame"><header class="reviews-top" aria-label="Review filters">
  <div class="filter-row">
    <button id="review-search-toggle" type="button" class="search-toggle" aria-label="Search reviews" aria-expanded="false" aria-controls="review-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 4 4"/></svg></button>
    <div id="review-topics" role="group" aria-label="Filter reviews by topic" tabindex="0"></div>
@@ -143,18 +140,10 @@ e.preventDefault();e.stopImmediatePropagation();if(wrapper)parent.location.assig
 <script>
 (() => {
   const panel=document.querySelector('#feed'), list=document.querySelector('#reviews'), sentinel=document.querySelector('#sentinel'), book=document.querySelector('#book');
-  if(book){
-    const current=new URLSearchParams(location.search);
-    const target=new URL(book.href);
-    for(const [key,value] of current) if((key==='branch'||key==='instance_id'||key==='city'||key.startsWith('sf_'))&&value.length<=140) target.searchParams.set(key,value);
-    book.href=target.href;
-  }
   const rows=JSON.parse(document.querySelector('#data').textContent), batch=20;
   let loaded=0, observer, selected='All', term='', pool=rows.map((r,id)=>({...r,id}));
   const tabs=document.querySelector('#review-topics'), search=document.querySelector('#review-search'), query=document.querySelector('#review-query'), toggle=document.querySelector('#review-search-toggle');
-  const cats=['All','Quality','Communication','Price','Stains','Pet Hair','Ceramic','Interior','Exterior','Truck/SUV','Mold & Odor','Kids & Car Seats','On Time','Come To Me','5-Star','Recent'];
-  const derived={'Ceramic':/ceramic/i,'Interior':/interior|inside|seats|carpet|vacuum/i,'Exterior':/exterior|outside|wash|wax/i,'Truck/SUV':/truck|suv|tahoe|jeep|f-?150|silverado/i,'Mold & Odor':/mold|mould|odor|smell|smoke/i,'Kids & Car Seats':/kid|child|car seat|toddler/i,'On Time':/on time|punctual|arrived/i,'Come To Me':/came to|come to|at my (home|house|office|work)|mobile/i};
-  const matchCat=(r,name)=>name==='All'||r.c.includes(name)||(derived[name]&&derived[name].test(r.t))||(name==='5-Star'&&r.s===5)||(name==='Recent'&&r.d>='2025-01-01');
+  const cats=['All','Quality','Communication','Price','Stains','Pet Hair','Ceramic','Interior','Exterior','Truck/SUV','Mold & Odor','Kids & Car Seats','On Time','Come To Me','5-Star','Recent'];const derived={'Ceramic':/ceramic/i,'Interior':/interior|inside|seats|carpet|vacuum/i,'Exterior':/exterior|outside|wash|wax/i,'Truck/SUV':/truck|suv|tahoe|jeep|f-?150|silverado/i,'Mold & Odor':/mold|mould|odor|smell|smoke/i,'Kids & Car Seats':/kid|child|car seat|toddler/i,'On Time':/on time|punctual|arrived/i,'Come To Me':/came to|come to|at my (home|house|office|work)|mobile/i};const matchCat=(r,name)=>name==='All'||r.c.includes(name)||(derived[name]&&derived[name].test(r.t))||(name==='5-Star'&&r.s===5)||(name==='Recent'&&r.d>='2025-01-01');
   const palette=['#ff7063','#4edbd4','#ffcb54','#8baaff','#f98fca','#75de88','#b397fa','#ffac64'];
   function loadFilter(){
     pool=rows.map((r,id)=>({...r,id})).filter(r=>matchCat(r,selected)&&(!term||[r.n,r.t,r.src].join(' ').toLowerCase().includes(term)));
@@ -214,4 +203,60 @@ e.preventDefault();e.stopImmediatePropagation();if(wrapper)parent.location.assig
   if('IntersectionObserver' in window){observer=new IntersectionObserver(changes=>{if(changes.some(e=>e.isIntersecting))more();},{root:panel,rootMargin:'0px 0px 220px 0px'});observer.observe(sentinel);}
   else panel.addEventListener('scroll',nearBottom,{passive:true});
 })();
-</script></body></html>
+</script><style>.pt-combo button.pt-combo-book{border:0;cursor:pointer;text-align:left;font:inherit}</style><script>
+const signalOrigins=new Set([
+ 'https://www.primetimemobiledetail.com',
+ 'https://lamarshearin-website.editor.wix.com'
+]);
+function signalSend(data) {
+ if(parent!==window) for(const origin of signalOrigins) parent.postMessage(data,origin);
+}
+const serviceNavTypes=Object.freeze({
+ hello:'ptmd.services.nav.hello.v1', challenge:'ptmd.services.nav.challenge.v1',
+ go:'ptmd.services.nav.go.v1', result:'ptmd.services.nav.result.v1'
+});
+const serviceNavEmbedded=parent!==window;
+let serviceNavHost=null, serviceNavNonce=null, serviceNavRequest=0, serviceNavPending=0, serviceNavTimer;
+const serviceNavNotice=document.createElement('span');
+serviceNavNotice.setAttribute('role','status');
+serviceNavNotice.setAttribute('style','position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;');
+document.body.append(serviceNavNotice);
+function serviceNavUnavailable(){serviceNavNotice.textContent='Book Online is temporarily unavailable here. You can still call or text.';}
+if(serviceNavEmbedded){
+ addEventListener('message',ev=>{
+  if(ev.source!==parent||!signalOrigins.has(ev.origin)||!ev.data||typeof ev.data!=='object')return;
+  const d=ev.data;
+  if(d.type===serviceNavTypes.challenge&&Object.keys(d).length===2&&
+     typeof d.nonce==='string'&&d.nonce.length===32&&Array.from(d.nonce).every(c=>'0123456789abcdef'.includes(c))){
+   if(serviceNavHost&&serviceNavHost!==ev.origin)return;
+   if(serviceNavNonce===d.nonce)return;
+   clearTimeout(serviceNavTimer);
+   serviceNavHost=ev.origin;serviceNavNonce=d.nonce;serviceNavRequest=0;serviceNavPending=0;return;
+  }
+  if(d.type===serviceNavTypes.result&&Object.keys(d).length===4&&
+     ev.origin===serviceNavHost&&d.nonce===serviceNavNonce&&serviceNavPending!==0&&d.request===serviceNavPending&&d.ok===false){
+   clearTimeout(serviceNavTimer);serviceNavPending=0;serviceNavUnavailable();
+  }
+ });
+ const hello=()=>{if(!serviceNavNonce)signalSend({type:serviceNavTypes.hello});};
+ hello();
+ for(const ms of [250,1250,2500,5000])setTimeout(hello,ms);
+}
+function serviceNavClick(ev, key){
+ if(!ev.isTrusted||ev.currentTarget.closest('[inert]'))return;
+ if(!serviceNavNonce||!serviceNavHost){serviceNavUnavailable();signalSend({type:serviceNavTypes.hello});return;}
+ if(serviceNavPending!==0)return;
+ serviceNavNotice.textContent='';
+ serviceNavPending=++serviceNavRequest;
+ parent.postMessage({type:serviceNavTypes.go,nonce:serviceNavNonce,key,request:serviceNavPending},serviceNavHost);
+ serviceNavTimer=setTimeout(()=>{serviceNavPending=0;serviceNavUnavailable();},7000);
+}
+
+document.getElementById('book')?.addEventListener('click', (event) => {
+ if (parent===window && event.isTrusted) {
+  location.assign('https://www.primetimemobiledetail.com/book-online');
+  return;
+ }
+ serviceNavClick(event,'book');
+});
+</script><script defer src="https://ptmd-interactions.ryandennie.workers.dev/collector.js" data-ptmd-surface="embed" data-ptmd-page="reviews-feed"></script></body></html>
