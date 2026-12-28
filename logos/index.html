@@ -27,6 +27,7 @@ a.profile:focus-visible{outline:2px solid currentColor;outline-offset:3px;border
 (()=>{'use strict';
 if(new URLSearchParams(location.search).get('tone')==='dark')document.documentElement.dataset.tone='dark';
 const rail=document.querySelector('.rail'), track=rail.firstElementChild;
+let cycleW=0;
 const fallback=JSON.parse(document.getElementById('catalog-fallback').textContent);
 let first=track.firstElementChild;
 function makeRun(catalog){
@@ -62,7 +63,7 @@ function display(catalog){
 }
 display(fallback);fit();
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let cycleW=0,lastT=0,lastUser=0,dragging=false,dragX=0,dragL=0;
+let lastT=0,lastUser=0,dragging=false,dragX=0,dragL=0;
 function wrap(){if(cycleW<=0)return;let sl=rail.scrollLeft;while(sl>=cycleW*2)sl-=cycleW;while(sl<cycleW)sl+=cycleW;if(sl!==rail.scrollLeft)rail.scrollLeft=sl}
 function step(now){requestAnimationFrame(step);if(!lastT)lastT=now;const dt=Math.min(50,now-lastT);lastT=now;
   if(reducedMotion||document.hidden||rail.dataset.short==='true'||cycleW<=0)return;
