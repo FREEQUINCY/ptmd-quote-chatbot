@@ -19,3 +19,7 @@ reflection of this layer — never the reverse.
   outside — run against the shipped rings with the page's own logic.
 - **Search:** the ZIP/city lookup uses an external geocoder; the map
   library is Leaflet 1.9.4 via unpkg.
+
+## Revision — 2026-12-28, one continuous area
+
+Ryan ruled the scattered union wrong for a service area: the map is now the **convex hull of the 20 cities** — one continuous area, everything inside the fence is in. Rendered light blue with the page’s dotted red boundary. Hull area 13,914 km². It adds the in-between towns (Zebulon, Nashville, Spring Hope, Siler City, Carthage, Angier, Creedmoor, Youngsville, Franklinton among them); Fayetteville, Charlotte, Asheville, Wilmington, Columbia SC and Richmond stay out. Point tests pass with the page’s own inside() logic.
