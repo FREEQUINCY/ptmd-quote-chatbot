@@ -1,0 +1,271 @@
+{
+ "models": [
+  "Model 3 & S",
+  "Model X & Y",
+  "Cybertruck"
+ ],
+ "tiers": [
+  {
+   "label": "Light Detail",
+   "tagline": "Routine upkeep",
+   "models": [
+    {
+     "name": "Tesla Light Detail",
+     "price": 120,
+     "hours": 1.25,
+     "link": "https://app.urable.com/products-services/WN7Olpnw1oND6m9a5BTQ"
+    },
+    {
+     "name": "Tesla Light Detail Model X & Y",
+     "price": 140,
+     "hours": 1.5,
+     "link": "https://app.urable.com/products-services/UwQujlRpPks7jYd0p4lx"
+    },
+    {
+     "name": "Tesla Cyber Light Detail",
+     "price": 160,
+     "hours": 1.25,
+     "link": "https://app.urable.com/products-services/BgGmoIBKesfupTnfv06r"
+    }
+   ],
+   "includes": [
+    "NTERIOR",
+    "\u2713 Vacuum Interior w/Trunk",
+    "\u2713 Wipe Dust off Dash, Vents, Seats",
+    "(no Interior Conditioner)",
+    "\u2713 Clean Inside Windows",
+    "EXTERIOR",
+    "\u2713 Wash & Dry",
+    "\u2713 Clean Door Jambs",
+    "\u2713 Clean Windows",
+    "\u2713 Clean Rims & Shine Tires",
+    "\u2713 Clean Exhaust Tips",
+    "\u2713 No Wax or upgrade to Either Spray or carnauba wax",
+    "\u2713 Recommended every 2-4 weeks"
+   ]
+  },
+  {
+   "label": "Big Time Detail",
+   "tagline": "Moderately dirty vehicles",
+   "models": [
+    {
+     "name": "Tesla Big Time",
+     "price": 220,
+     "hours": 2.25,
+     "link": "https://app.urable.com/products-services/M4fG7313LEfBsjMSjob2"
+    },
+    {
+     "name": "Tesla Big Time X & Y",
+     "price": 260,
+     "hours": 2.25,
+     "link": "https://app.urable.com/products-services/itaNogpai9vPI3wYCXto"
+    },
+    {
+     "name": "Tesla Big Time Cyber Truck",
+     "price": 280,
+     "hours": 2.25,
+     "link": "https://app.urable.com/products-services/vuNqSoyjNVIBnO8ZFcTS"
+    }
+   ],
+   "includes": [
+    "INTERIOR",
+    "Vacuum Interior & Trunk",
+    "Light Spot Shampoo Interior Carpets or Seats (1 Or 2 Areas In The Vehicle)",
+    "Light Interior Cleaning (Vents, Cup Holders, Door Panel, Seats, Dash with Cleaner & Leather conditioner)",
+    "Clean Inside Windows",
+    "EXTERIOR",
+    "Wash & Dry",
+    "Clean Door Jambs",
+    "Clean Outside Windows",
+    "Clean Rims & Shine Tires",
+    "* Includes Wax",
+    "Recommended every 6-12 Months"
+   ]
+  },
+  {
+   "label": "Show Time Detail",
+   "tagline": "Light stains and dull paint",
+   "models": [
+    {
+     "name": "Tesla Show Time",
+     "price": 320,
+     "hours": 2.5,
+     "link": "https://app.urable.com/products-services/l0hiciXWMaI3iVUAX4Yn"
+    },
+    {
+     "name": "Tesla Show Time X & Y",
+     "price": 360,
+     "hours": 2.75,
+     "link": "https://app.urable.com/products-services/Ogm04qH5DkZpBfLPFI4o"
+    },
+    {
+     "name": "Tesla Show Time CyberTruck",
+     "price": 380,
+     "hours": 2.5,
+     "link": "https://app.urable.com/products-services/jQVPRPNIuKneX0dPDv2A"
+    }
+   ],
+   "includes": [
+    "INTERIOR",
+    "Vacuum Interior & Trunk",
+    "Light Shampoo Interior Carpets & Seats*",
+    "Full Interior Cleaning (Vents, Cup Holders, Door Panel, Seats, Dash with Cleaner & Leather conditioner)",
+    "Clean Seat Fixtures & Seat Belts",
+    "Deep Clean Steering Wheel",
+    "Clean Inside Windows",
+    "Disinfecting Surfaces",
+    "EXTERIOR",
+    "Wash & Dry",
+    "Clean Door Jambs",
+    "Clean Outside Windows",
+    "Clean Rims & Shine Tires",
+    "Shine Plastics, Trim & Wheel Wells",
+    "Frunk Detail",
+    "Polish out few light scratches & Enhance paint gloss (single stage buffing)",
+    "Protective wax applied using buffer and polished by hand.",
+    "Recommended every 12-24 months"
+   ]
+  },
+  {
+   "label": "Prime Time Detail",
+   "tagline": "Heavy soil and paint swirls",
+   "models": [
+    {
+     "name": "Tesla Prime Time Detail",
+     "price": 420,
+     "hours": 3.0,
+     "link": "https://app.urable.com/products-services/V9imGfJKe7efhhFVOXdJ"
+    },
+    {
+     "name": "Tesla Prime Time Detail X & Y",
+     "price": 460,
+     "hours": 3.25,
+     "link": "https://app.urable.com/products-services/3Ykya2MQQ2kJ1E9iV2qh"
+    },
+    {
+     "name": "Tesla Prime Time Detail CyberTruck",
+     "price": 480,
+     "hours": 3.0,
+     "link": "https://app.urable.com/products-services/yAB9iA1Kpk5scdr8oyUR"
+    }
+   ],
+   "includes": [
+    "INTERIOR",
+    "Vacuum Interior & Trunk",
+    "Agressive Shampoo Carpets & Seats *",
+    "Full Interior Cleaning",
+    "(Vents, Cup Holders, Door Panel, Seats, Dash, with Cleaner & Leather Conditioner)",
+    "Full Headliner Cleaning",
+    "Deep Clean Steering Wheel",
+    "Clean Seat Fixtures & Seat Belts",
+    "Clean Inside Windows",
+    "Disinfecting Surfaces",
+    "EXTERIOR",
+    "Wash & Dry",
+    "Clay Bar",
+    "Paint Correction - Full Vehicle",
+    "(Remove Medium Scratch & Swirl \u2014Double stage Compound)",
+    "Protective wax applied using buffer and polished by hand.",
+    "Clean Door Jambs",
+    "Clean Outside Windows",
+    "Clean Rims & Shine Tires",
+    "Shine Plastics, Trim & Wheel Wells",
+    "Frunk Detail",
+    "Clean Exhaust Tips",
+    "Recommended every 24-36 months"
+   ]
+  },
+  {
+   "label": "Platinum Detail",
+   "tagline": "Stubborn stains and deeper swirls",
+   "models": [
+    {
+     "name": "Tesla Platinum Detail",
+     "price": 520,
+     "hours": 3.5,
+     "link": "https://app.urable.com/products-services/giJm2YklvwHMwugEzKQf"
+    },
+    {
+     "name": "Tesla Platinum Detail X & Y",
+     "price": 560,
+     "hours": 3.75,
+     "link": "https://app.urable.com/products-services/3Bm6N7EAzb4vYlqOATNO"
+    },
+    {
+     "name": "Tesla Platinum Detail CyberTruck",
+     "price": 580,
+     "hours": 3.75,
+     "link": "https://app.urable.com/products-services/cMTz0rffI23Nqm87ykwl"
+    }
+   ],
+   "includes": [
+    "INTERIOR",
+    "Vacuum Interior & Trunk",
+    "Agressive Shampoo Carpets & Seats * (Twice As Aggressive)",
+    "High Intensity Stain Pre-treatment",
+    "Scrub Pre-Treated Stains",
+    "Full Interior Deep Cleaning Vents, Cup Holders, Door Panel, Seats, Dash with Cleaner & Leather Conditioner",
+    "Full Headliner Cleaning",
+    "Deep Clean Steering Wheel",
+    "Clean Seat Fixtures & Seat Belts",
+    "Clean Inside Windows",
+    "Disinfecting All Surfaces",
+    "EXTERIOR",
+    "Wash & Dry",
+    "Clay Bar",
+    "Paint Correction - Full Vehicle",
+    "(Remove Holograms, Major Scratch & Swirl \u2014Triple stage Compound)",
+    "Ceramic Spray (Protects against Road contaminants, Hydrophobic, Glossy.",
+    "Clean Door Jambs",
+    "Clean Outside Windows",
+    "Clean Rims & Shine Tires",
+    "Ceramic Running Board Restore Trim & Wheel Wells",
+    "Frunk Detail",
+    "Clean Exhaust Tips",
+    "Recommended every 36 months"
+   ]
+  },
+  {
+   "label": "Diamond Detail",
+   "tagline": "9H ceramic scratch & dirt protection",
+   "models": [
+    {
+     "name": "Tesla Diamond Detail",
+     "price": 900,
+     "hours": 4.5,
+     "link": "https://app.urable.com/products-services/TtBSstoYkTo3y9idgWIu"
+    },
+    {
+     "name": "Tesla Diamond Detail X &Y",
+     "price": 1100,
+     "hours": 4.5,
+     "link": "https://app.urable.com/products-services/XhsbbLc5c0B0Efg24VFs"
+    },
+    {
+     "name": "Tesla Diamond Detail CyberTruck",
+     "price": 1200,
+     "hours": 4.5,
+     "link": "https://app.urable.com/products-services/EwwoPhdn28MyID2dUpcm"
+    }
+   ],
+   "includes": [
+    "INTERIOR",
+    "\u2713 Vacuum Interior & Trunk, Frunk",
+    "\u2713 Light Shampoo Interior Carpets, Seats & Trunk (if Needed)",
+    "\u2713 Full Interior Cleaning Vents, Cup Holders, Door Panel, Seats, Dash with Cleaner & Leather Conditioner",
+    "\u2713 Deep Clean Steering Wheel",
+    "\u2713 Clean Seat Fixtures & Seat Belts",
+    "\u2713 Clean Inside Windows",
+    "\u2713 Disinfecting Surface",
+    "EXTERIOR",
+    "Everything from Above Platinum Detail",
+    "Includes Scratch & Dirt protection 9H Ceramics",
+    "\u2713 Scratch Protection: Safeguards your vehicle's paint from scratches.",
+    "\u2713 Superb Cleaning: No scrubbing needed easy car washing.",
+    "\u2713 Effective Barrier: Blocks bugs, sap, road contaminants, and dirt from sticking.",
+    "\u2713 Increased Gloss and Hydrophobic:",
+    "Enjoy a cleaner and more protected vehicle with minimal maintenance effort!"
+   ]
+  }
+ ]
+}
