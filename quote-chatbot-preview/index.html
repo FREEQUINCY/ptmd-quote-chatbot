@@ -278,11 +278,11 @@ if(typeof window!=='undefined'&&window.addEventListener)window.addEventListener(
    lead and quote events are reported under that id, so the lead carries the
    link that sent them to the website. */
 let SITE_SESSION='';const W2SENT={};
-function ptmdW2(type){if(!SITE_SESSION||W2SENT[type])return;W2SENT[type]=1;
+function ptmdW2(type,extra){if(!SITE_SESSION||W2SENT[type])return;W2SENT[type]=1;
  fetch('https://ptmd-intelligence.ryandennie.workers.dev/v1/journey/event',{method:'POST',keepalive:true,
   headers:{'Content-Type':'application/json'},
   body:JSON.stringify({sessionId:SITE_SESSION,type,page:location.pathname,
-   data:{formSession:S.sessionId||'',email:S.email||''}})}).catch(()=>{})}
+   data:Object.assign({formSession:S.sessionId||'',email:S.email||''},extra||{})})}).catch(()=>{})}
 if(typeof window!=='undefined'&&window.addEventListener)window.addEventListener('message',e=>{
  if(e.data&&e.data.type==='ptmd.site.session'&&/^[a-f0-9-]{16,80}$/i.test(e.data.sessionId||'')){
   SITE_SESSION=e.data.sessionId;if(S.token)ptmdW2('lead_created')}});
@@ -427,7 +427,7 @@ function summary(back){showStep(10);document.getElementById('prog').textContent=
      status.textContent='We haven’t confirmed delivery. Tap Request a final quote to retry the same request.';return;
     }
     if(result.sheetConfirmed!==true){attempt.status='sheet_pending';autosave();status.textContent='';return;}
-    attempt.status='sent';ptmdW2('quote_sent');noteStatus('Quote sent — Urable, email and backup confirmed.');showSent();
+    attempt.status='sent';ptmdW2('quote_sent',{name:(S.name||'').split(' ')[0],vehicle:(S.vehicle&&S.vehicle[1])||'',service:(S.service||[]).join(', '),range:(assess()||{}).range||'',summary:answerSnapshot().filter(r=>['vehicle','service','condition','quality','addons','timing','location'].includes(r.key)).map(r=>[r.label,r.value])});noteStatus('Quote sent — Urable, email and backup confirmed.');showSent();
    }catch{status.textContent='We haven’t confirmed delivery. Tap Request a final quote to retry the same request.';}
    finally{finalQuoteFlight=false;if(attempt.status!=='sent'){request.disabled=false;request.textContent='Request a final quote';}}
   })();

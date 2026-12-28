@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Quote — Prime Time Mobile Detailing</title>
+<style>
+  :root{--ink:#10151C;--mut:#5a6a7a;--blue:#005bd7;--ice:#eaf6fb;--line:#dde6ee}
+  *{box-sizing:border-box;margin:0}
+  body{font-family:"Google Sans Flex","Google Sans",system-ui,-apple-system,"Segoe UI",sans-serif;background:#fff;color:var(--ink);padding:28px 20px 40px}
+  .wrap{max-width:560px;margin:0 auto}
+  .kick{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);font-weight:700}
+  h1{font-size:28px;line-height:1.15;margin:8px 0 4px}
+  .sub{color:var(--mut);font-size:16px;margin-bottom:24px}
+  .rows{border-top:1px solid var(--line)}
+  .row{display:flex;justify-content:space-between;gap:20px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .row .l{color:var(--mut);font-size:14px;white-space:nowrap}
+  .row .v{font-size:15px;font-weight:600;text-align:right}
+  .quote{display:flex;justify-content:space-between;align-items:baseline;padding:18px 0 4px}
+  .quote .l{font-size:15px;color:var(--mut)}
+  .quote .v{font-size:28px;font-weight:800}
+  .dep{background:var(--ice);border-radius:16px;padding:20px;margin-top:20px}
+  .dep .amt{font-size:23px;font-weight:800}
+  .dep p{font-size:14px;color:var(--mut);margin-top:6px;line-height:1.45}
+  .pay{display:block;text-align:center;background:var(--blue);color:#fff;font-weight:700;font-size:17px;
+       padding:16px;border-radius:16px;text-decoration:none;margin-top:16px;min-height:44px}
+  .alt{display:flex;gap:12px;margin-top:12px}
+  .alt a{flex:1;text-align:center;padding:13px;border:1px solid var(--line);border-radius:16px;
+         color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;min-height:44px}
+  .err{color:var(--mut);font-size:16px;padding:32px 0}
+  .done{font-size:17px;font-weight:700;color:var(--blue);margin-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"><p class="err">Loading your quote…</p></div>
+<script>
+(function(){
+  var W2='https://ptmd-intelligence.ryandennie.workers.dev';
+  var t=new URLSearchParams(location.search).get('t');
+  var app=document.getElementById('app');
+  function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function height(){try{parent.postMessage({type:'ptmd-resize',source:'ptmd-deposit',height:document.body.scrollHeight},'*')}catch(e){}}
+  if(!t){app.innerHTML='<p class="err">This link is missing its code. Call us at (919) 436-0143 and we will sort it out.</p>';return}
+  fetch(W2+'/v1/deposit?t='+encodeURIComponent(t)).then(function(r){return r.json()}).then(function(d){
+    if(!d.ok){app.innerHTML='<p class="err">We could not find this quote. Call us at (919) 436-0143 and we will sort it out.</p>';height();return}
+    var rows=(d.summary||[]).map(function(r){
+      return '<div class="row"><span class="l">'+esc(r[0])+'</span><span class="v">'+esc(r[1])+'</span></div>';
+    }).join('');
+    if(!rows){
+      if(d.vehicle)rows+='<div class="row"><span class="l">Vehicle</span><span class="v">'+esc(d.vehicle)+'</span></div>';
+      if(d.service)rows+='<div class="row"><span class="l">Service</span><span class="v">'+esc(d.service)+'</span></div>';
+    }
+    var pay=d.payUrl
+      ? '<a class="pay" href="'+esc(d.payUrl)+'">Pay $'+d.depositDue+' deposit</a>'
+      : '<div class="alt"><a href="tel:+19194360143">Call to pay</a><a href="sms:+19194360143">Text us</a></div>';
+    app.innerHTML=
+      '<div class="kick">Prime Time Mobile Detailing</div>'+
+      '<h1>'+(d.name?esc(d.name)+', here&rsquo;s':'Here&rsquo;s')+' your quote</h1>'+
+      '<p class="sub">This is your custom quote summary, from your own answers.</p>'+
+      '<div class="rows">'+rows+'</div>'+
+      '<div class="quote"><span class="l">Preliminary quote</span><span class="v">'+esc(d.range)+'</span></div>'+
+      (d.status==='paid'
+        ? '<p class="done">Deposit paid — your booking is secured.</p>'
+        : '<div class="dep"><div class="amt">Deposit to secure your booking: $'+d.depositDue+'</div>'+
+          '<p>All deposits are non-refundable, and can be used towards your next appointment if you cancel. The deposit comes off your final price.</p></div>'+pay);
+    height();setTimeout(height,300);
+  }).catch(function(){app.innerHTML='<p class="err">Something went wrong loading your quote. Call us at (919) 436-0143.</p>'});
+})();
+</script>
+</body>
+</html>
