@@ -44,7 +44,8 @@
   fetch(W2+'/v1/deposit?t='+encodeURIComponent(t)).then(function(r){return r.json()}).then(function(d){
     if(!d.ok){app.innerHTML='<p class="err">We could not find this quote. Call us at (919) 436-0143 and we will sort it out.</p>';height();return}
     var rows=(d.summary||[]).map(function(r){
-      return '<div class="row"><span class="l">'+esc(r[0])+'</span><span class="v">'+esc(r[1])+'</span></div>';
+      if(Array.isArray(r))return '<div class="row"><span class="l">'+esc(r[0])+'</span><span class="v">'+esc(r[1])+'</span></div>';
+      return '<div class="row"><span class="l">'+esc(r)+'</span><span class="v"></span></div>';
     }).join('');
     if(!rows){
       if(d.vehicle)rows+='<div class="row"><span class="l">Vehicle</span><span class="v">'+esc(d.vehicle)+'</span></div>';
