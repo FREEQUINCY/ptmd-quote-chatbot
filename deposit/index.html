@@ -50,6 +50,12 @@
       if(d.vehicle)rows+='<div class="row"><span class="l">Vehicle</span><span class="v">'+esc(d.vehicle)+'</span></div>';
       if(d.service)rows+='<div class="row"><span class="l">Service</span><span class="v">'+esc(d.service)+'</span></div>';
     }
+    if(d.status==='pending'){
+      app.innerHTML='<div class="kick">Prime Time Mobile Detailing</div>'+
+        '<h1>Your quote is being reviewed</h1>'+
+        '<p class="sub">Our team is reviewing your request. We will text you your final quote and the link to secure your priority booking shortly.</p>';
+      height();return;
+    }
     var pay=d.payUrl
       ? '<a class="pay" href="'+esc(d.payUrl)+'">Pay $'+d.depositDue+' deposit</a>'
       : '<div class="alt"><a href="tel:+19194360143">Call to pay</a><a href="sms:+19194360143">Text us</a></div>';
@@ -58,7 +64,9 @@
       '<h1>'+(d.name?esc(d.name)+', here&rsquo;s':'Here&rsquo;s')+' your quote</h1>'+
       '<p class="sub">This is your custom quote summary, from your own answers.</p>'+
       '<div class="rows">'+rows+'</div>'+
-      '<div class="quote"><span class="l">Preliminary quote</span><span class="v">'+esc(d.range)+'</span></div>'+
+      (d.finalPrice
+        ? '<div class="quote"><span class="l">Your final quote</span><span class="v">$'+d.finalPrice+'</span></div>'
+        : '<div class="quote"><span class="l">Preliminary quote</span><span class="v">'+esc(d.range)+'</span></div>')+
       (d.status==='paid'
         ? '<p class="done">Deposit paid — your booking is secured.</p>'
         : '<div class="dep"><div class="amt">Deposit to secure your booking: $'+d.depositDue+'</div>'+

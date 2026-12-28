@@ -282,7 +282,7 @@ function ptmdW2(type,extra){if(!SITE_SESSION||W2SENT[type])return;W2SENT[type]=1
  const f=fetch('https://ptmd-intelligence.ryandennie.workers.dev/v1/journey/event',{method:'POST',keepalive:true,
   headers:{'Content-Type':'application/json'},
   body:JSON.stringify({sessionId:SITE_SESSION,type,page:location.pathname,
-   data:Object.assign({formSession:S.sessionId||'',email:S.email||''},extra||{})})});
+   data:Object.assign({formSession:S.sessionId||'',email:S.email||'',phone:S.phone||''},extra||{})})});
  if(type==='quote_sent')f.then(r=>r.json()).then(j=>{if(j&&j.depositToken){S.depositToken=j.depositToken;autosave()}}).catch(()=>{});
  else f.catch(()=>{})}
 if(typeof window!=='undefined'&&window.addEventListener)window.addEventListener('message',e=>{
