@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Side by Side — Prime Time</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Google Sans Flex",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55}
+:focus-visible{outline:3px solid #005bd7;outline-offset:2px}
+
+:root{--ink:#10151c;--line:#e3e8ee;--ice:#eef7ff;--blue:#005bd7}
+body{background:#fff;color:var(--ink)}
+.wrap{max-width:1120px;margin:0 auto;padding:32px 20px}
+h2{font-size:40px;font-weight:800;letter-spacing:-.01em;text-transform:uppercase;line-height:1.05;margin-bottom:20px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:13px 14px;border-bottom:1px solid var(--line)}
+th{font-weight:800}
+td.f{font-weight:800;width:22%}
+td{color:#26303c}
+td.win{background:var(--ice);color:var(--ink)}
+@media(max-width:640px){h2{font-size:28px}td.f{width:28%}th,td{padding:12px 8px}}
+
+</style>
+</head>
+<body>
+<div class="wrap"><h2>Side by Side</h2>
+<table>
+<tr><th>Feature</th><th>In-House Detail Department</th><th>Prime Time Partnership</th></tr>
+<tr><td class="f">Staffing &amp; Overhead</td><td>Hiring, training, payroll, benefits, and turnover costs are on you.</td><td class="win">Our experienced team handles the work—zero added headcount.</td></tr>
+<tr><td class="f">Equipment &amp; Supplies</td><td>You purchase and maintain machines, chemicals, and coatings.</td><td class="win">Commercial-grade tools, water/power (mobile), and pro coatings included.</td></tr>
+<tr><td class="f">Quality &amp; Consistency</td><td>Results vary depending on technician experience and rush times.</td><td class="win">Standardized, repeatable showroom quality on every vehicle.</td></tr>
+<tr><td class="f">Inventory Spikes</td><td>Backlogs build up during peak sales months or staff absences.</td><td class="win">Scalable mobile and studio capacity built around your lot volume.</td></tr>
+<tr><td class="f">High-Margin Add-Ons</td><td>PPF, window tint, and ceramics usually require separate vendors.</td><td class="win">Detailing, paint correction, ceramic coating, PPF, and tint under one partner.</td></tr>
+<tr><td class="f">Vehicle History Value</td><td>Internal wash bays rarely document reconditioning for buyers.</td><td class="win"><b>Official CARFAX reporting via Urable</b> adds verified value to every VIN.</td></tr>
+</table></div>
+<script>
+function report(){var h=document.documentElement.scrollHeight;parent.postMessage({type:'ptmd-resize',source:'ptmd-side-by-side',height:h},'*')}
+window.addEventListener('load',report);window.addEventListener('resize',report);
+if(window.ResizeObserver)new ResizeObserver(report).observe(document.body);
+</script>
+</body>
+</html>

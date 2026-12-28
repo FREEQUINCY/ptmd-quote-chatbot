@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Front-Line Ready — Prime Time</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Google Sans Flex",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55}
+:focus-visible{outline:3px solid #005bd7;outline-offset:2px}
+
+:root{--deep:#060d18;--cyan:#39eaff;--mut:#c9d6e4}
+body{background:var(--deep);color:#fff}
+.band{max-width:1120px;margin:0 auto;padding:40px 20px}
+h2{font-size:40px;font-weight:800;letter-spacing:-.01em;text-transform:uppercase;line-height:1.05;margin-bottom:8px}
+.lede{font-size:16px;color:var(--mut);margin-bottom:24px;max-width:640px}
+.bars{margin-bottom:24px}
+.bar-row{display:grid;grid-template-columns:210px 1fr 74px;gap:12px;align-items:center;margin-bottom:12px;font-size:14px}
+.bar-row .who{font-weight:700}
+.bar-track{height:16px;border-radius:8px;overflow:hidden;background:rgba(255,255,255,.14)}
+.bar-fill{height:100%;border-radius:8px}
+.bar-fill.slow{width:100%;background:#8fa0b3}
+.bar-fill.fast{width:29%;background:var(--cyan)}
+.bar-row .val{font-weight:800;text-align:right}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
+.stat .n{font-size:56px;font-weight:800;line-height:1.02;letter-spacing:-.02em}
+.stat .l{font-size:13px;color:var(--mut);margin-top:4px}
+@media(max-width:640px){h2{font-size:28px}.stat .n{font-size:40px}.bar-row{grid-template-columns:1fr 74px}.bar-row .who{grid-column:1/-1}}
+
+</style>
+</head>
+<body>
+<div class="band"><h2>Front-Line Ready, Faster</h2><p class="lede">Prepared cars list sooner and sell with documented value. From the Prime Time case studies:</p>
+<div class="bars">
+<div class="bar-row"><span class="who">Typical in-house recon</span><div class="bar-track"><div class="bar-fill slow"></div></div><span class="val">5–7 days</span></div>
+<div class="bar-row"><span class="who">Prime Time partnership</span><div class="bar-track"><div class="bar-fill fast"></div></div><span class="val">48 hours</span></div>
+</div>
+<div class="stats">
+<div class="stat"><div class="n">$1,200+</div><div class="l">added average front-end gross on protected units (Cary luxury dealer)</div></div>
+<div class="stat"><div class="n">24–48 hrs</div><div class="l">priority studio turnaround for Tier 1 On-Demand partners</div></div>
+<div class="stat"><div class="n">15+ / mo</div><div class="l">vehicles a month qualifies your store as a Dedicated Lot Partner</div></div>
+</div>
+</div>
+</section>
+
+<section>
+<h3 class="sec">Side by Side</h3>
+<table>
+<tr><th>Feature</th><th>In-House Detail Department</th><th>Prime Time Partnership</th></tr>
+<tr><td class="f">Staffing &amp; Overhead</td><td>Hiring, training, payroll, benefits, and turnover costs are on you.</td><td class="win">Our experienced team handles the work—zero added headcount.</td></tr>
+<tr><td class="f">Equipment &amp; Supplies</td><td>You purchase and maintain machines, chemicals, and coatings.</td><td class="win">Commercial-grade tools, water/power (mobile), and pro coatings included.</td></tr>
+<tr><td class="f">Quality &amp; Consistency</td><td>Results vary depending on technician experience and rush times.</td><td class="win">Standardized, repeatable showroom quality on every vehicle.</td></tr>
+<tr><td class="f">Inventory Spikes</td><td>Backlogs build up during peak sales months or staff absences.</td><td class="win">Scalable mobile and studio capacity built around your lot volume.</td></tr>
+<tr><td class="f">High-Margin Add-Ons</td><td>PPF, window tint, and ceramics usually require separate vendors.</td><td class="win">Detailing, paint correction, ceramic coating, PPF, and tint under one partner.</td></tr>
+<tr><td class="f">Vehicle History Value</td><td>Internal wash bays rarely document reconditioning for buyers.</td><td class="win"><b>Official CARFAX reporting via Urable</b> adds verified value to every VIN.</td></tr>
+</table>
+</section>
+
+<section>
+<div class="carfax">
+<h3>Boost Resale Value with CARFAX Verified Service Reporting</h3>
+<p>Every service we perform—from full detailing and paint correction to ceramic coatings, PPF, and window tint—can be officially registered to the vehicle’s CARFAX History Report through Urable.</p>
+<div class="pts">
+<div class="pt"><div class="num">1</div><b>Higher Buyer Confidence</b><p>Documented proof of professional care, right on the CARFAX report.</p></div>
+<div class="pt"><div class="num">2</div><b>Stronger Front-End Gross</b><p>Verified coatings and PPF give your team documented value at the desk.</p></div>
+<div class="pt"><div class="num">3</div><b>Seamless VIN Tracking</b><p>Each VIN scanned at check-in, tied automatically to your inventory.</p></div>
+</div>
+</div>
+</section>
+</div>
+<script>
+function report(){var h=document.documentElement.scrollHeight;parent.postMessage({type:'ptmd-resize',source:'ptmd-dealer-redo',height:h},'*')}
+window.addEventListener('load',report);window.addEventListener('resize',report);
+if(window.ResizeObserver)new ResizeObserver(report).observe(document.body);
+</script>
+</body>
+</html>
+<script>
+function report(){var h=document.documentElement.scrollHeight;parent.postMessage({type:'ptmd-resize',source:'ptmd-frontline-band',height:h},'*')}
+window.addEventListener('load',report);window.addEventListener('resize',report);
+if(window.ResizeObserver)new ResizeObserver(report).observe(document.body);
+</script>
+</body>
+</html>
