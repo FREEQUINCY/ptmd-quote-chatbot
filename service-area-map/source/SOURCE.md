@@ -1,20 +1,21 @@
 # Service Area Map — Source Layer
 
 The one source for the service-area map and ZIP checker. The page is a
-reflection of the data here — never the reverse.
+reflection of this layer — never the reverse.
 
-- **Area polygon:** 4 rings, 1,423 points. Bounds lat 32.03–37.62,
-  lng −84.32 to −75.46 (extracted verbatim into `service-area-source.json`).
-- **Rule (from the page's own code):** North Carolina or South Carolina →
-  in area. Virginia → in area if the county/city is on the 67-name
-  allowlist, else the polygon decides. Anything else → the polygon decides.
-- **Search:** the ZIP/city lookup uses an external geocoder; place data is
-  not baked into the page. Map library: Leaflet 1.9.4 via unpkg.
-
-## Conflict — read before trusting the area
-
-The encoded area is all of NC + SC + a Virginia slice. Prime Time's
-recorded service area is **Raleigh NC & the Triangle**. This polygon came
-with the ChatGPT-built page and has **not** been confirmed by the business.
-Until Lamar confirms the true area, this layer records what the page does —
-it does not certify where Prime Time actually works.
+- **The area is the sum union of the 20 cities** in the PTMD source data
+  (`PTMD-SOURCE-DATA-2026-12-25.md`): Apex, Cary, Durham, Garner, Mebane,
+  Clayton, Raleigh, Sanford, Wendell, Pinehurst, Pittsboro, Greensboro,
+  Knightdale, Chapel Hill, Morrisville, Rocky Mount, Wake Forest,
+  Fuquay-Varina, Holly Springs, Southern Pines.
+- **Rule:** in area = inside that union. No state shortcuts — the v1 rule
+  (all NC + SC + a Virginia allowlist) is gone.
+- **Boundaries:** each city's OpenStreetMap relation, recorded per city in
+  `service-area-source.json` with its osm.org link. Union built with
+  shapely: seam closing, parcels under ~0.5 km² dropped, holes under
+  ~10 km² filled, simplified to 0.001°. 50 parts, 4,685 points.
+- **Tests:** Raleigh, Cary, Greensboro, Rocky Mount, Southern Pines test
+  inside; Charlotte, Columbia SC, Richmond VA, Asheville, Wilmington test
+  outside — run against the shipped rings with the page's own logic.
+- **Search:** the ZIP/city lookup uses an external geocoder; the map
+  library is Leaflet 1.9.4 via unpkg.

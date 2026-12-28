@@ -1,0 +1,79 @@
+{
+ "source": "PTMD profiles rail (logos) \u2014 source layer v1",
+ "builtFrom": "the live page catalog ptmd.trust-logos.v1 (logos-restored deployment), moved to GitHub unchanged",
+ "business": "Prime Time Mobile Detailing \u2014 service area: the 20 North Carolina cities in PTMD-SOURCE-DATA-2026-12-25.md",
+ "profiles": [
+  {
+   "platform": "Google",
+   "asset": "assets/trust-logos/google.png",
+   "url": "https://www.google.com/maps/place/?q=place_id:ChIJQdQbun1frIkRd4Iys5zPXJw",
+   "check": "200"
+  },
+  {
+   "platform": "Bing",
+   "asset": "assets/trust-logos/bing.png",
+   "url": null,
+   "check": "no link \u2014 no Bing listing exists yet (Business Connections: create via Bing Places)"
+  },
+  {
+   "platform": "Facebook",
+   "asset": "assets/trust-logos/facebook.png",
+   "url": "https://www.facebook.com/Primetimemd/",
+   "check": "200"
+  },
+  {
+   "platform": "Yelp",
+   "asset": "assets/trust-logos/yelp.png",
+   "url": "https://www.yelp.com/biz/prime-time-raleigh",
+   "check": "403 (bot wall \u2014 listing verified in Business Connections)"
+  },
+  {
+   "platform": "Nextdoor",
+   "asset": "assets/trust-logos/nextdoor.png",
+   "url": "https://nextdoor.com/pages/prime-time-mobile-detaili-raleigh-nc/",
+   "check": "200"
+  },
+  {
+   "platform": "Instagram",
+   "asset": "assets/trust-logos/instagram.png",
+   "url": "https://www.instagram.com/prime_time_md/",
+   "check": "200"
+  },
+  {
+   "platform": "TikTok",
+   "asset": "assets/trust-logos/tiktok.png",
+   "url": "https://www.tiktok.com/@primetimemobiledetail",
+   "check": "200"
+  },
+  {
+   "platform": "LinkedIn",
+   "asset": "assets/trust-logos/linkedin.png",
+   "url": "https://www.linkedin.com/company/prime-time-mobile-detail",
+   "check": "999 (bot wall \u2014 page verified in Business Connections)"
+  },
+  {
+   "platform": "BBB",
+   "asset": "assets/trust-logos/bbb-outline-free.png",
+   "url": "https://www.bbb.org/us/nc/raleigh/profile/auto-detailing/prime-time-mobile-detailing-0593-90306666",
+   "check": "403 (bot wall \u2014 profile verified in Business Connections)"
+  },
+  {
+   "platform": "X",
+   "asset": "assets/trust-logos/x.svg",
+   "url": "https://twitter.com/Prime_Time_md",
+   "check": "200"
+  },
+  {
+   "platform": "YouTube",
+   "asset": "assets/trust-logos/youtube.svg",
+   "url": "https://www.youtube.com/watch?v=OlB4Dd_J1i0&amp;feature=youtu.be",
+   "check": "200 \u2014 links a video, no channel URL on record"
+  },
+  {
+   "platform": "Pinterest",
+   "asset": "assets/trust-logos/pinterest.svg",
+   "url": "https://www.pinterest.com/pin/prime-time-mobile-detailing--307089268346849905/",
+   "check": "200 \u2014 links a pin, no profile URL on record"
+  }
+ ]
+}
