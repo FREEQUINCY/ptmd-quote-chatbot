@@ -7,21 +7,18 @@
 :root[data-tone="dark"]{color:#17212a}
 *{box-sizing:border-box}html,body{margin:0;padding:0;background:transparent}
 body{font:600 11.48px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.01em}
-.rail{height:var(--rail);max-width:100%;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.rail{height:var(--rail);max-width:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;cursor:grab;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.rail::-webkit-scrollbar{display:none}
+.rail:active{cursor:grabbing}
 .track,.run,.profile{display:flex;align-items:center;width:max-content;height:var(--rail)}
-.track{animation:roll var(--duration,76s) linear infinite;animation-play-state:paused}
-.track[data-running="true"]{animation-play-state:running}
 .run{flex:none;padding-inline-end:var(--gap);gap:var(--gap)}
 .profile{flex:none;gap:var(--space);color:inherit;text-decoration:none;white-space:nowrap}
 .profile img{display:block;width:var(--mark);height:var(--mark);object-fit:contain;border-radius:50%;border:0;box-shadow:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.12))}
 a.profile{pointer-events:none}
 a.profile:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:4px}
-.rail:hover .track,.rail:focus-within .track{animation-play-state:paused}
-.rail:focus-within,.rail[data-short="true"]{mask-image:none;overflow:auto;scrollbar-width:none}
-.rail:focus-within .track,.rail[data-short="true"] .track{animation:none}
-.rail:focus-within .run[aria-hidden="true"],.rail[data-short="true"] .run[aria-hidden="true"]{display:none}
-@keyframes roll{to{transform:translateX(calc(-1 * var(--cycle,0px)))}}
-@media (prefers-reduced-motion:reduce){.rail{mask-image:none;overflow:auto;scrollbar-width:none}.track{animation:none}.run[aria-hidden="true"]{display:none}}
+.rail[data-short="true"]{mask-image:none}
+.rail[data-short="true"] .run[aria-hidden="true"]{display:none}
+@media (prefers-reduced-motion:reduce){.rail{mask-image:none}.run[aria-hidden="true"]{display:none}}
 </style>
 </head><body>
 <div class="rail" role="region" aria-label="Prime Time profiles on other platforms"><div class="track" data-catalog-version="4f486ac8ad18de3f"><div class="run" role="list"><div role="listitem"><a class="profile" data-brand="google" href="https://www.google.com/maps/place/?q=place_id:ChIJQdQbun1frIkRd4Iys5zPXJw" target="_blank" rel="noopener noreferrer" tabindex="-1"><img src="assets/trust-logos/google.png" alt="" width="29" height="29" decoding="async"><span>Google</span></a></div><div role="listitem"><span class="profile" data-brand="bing"><img src="assets/trust-logos/bing.png" alt="" width="29" height="29" decoding="async"><span>Bing</span></span></div><div role="listitem"><a class="profile" data-brand="facebook" href="https://www.facebook.com/Primetimemd/" target="_blank" rel="noopener noreferrer" tabindex="-1"><img src="assets/trust-logos/facebook.png" alt="" width="29" height="29" decoding="async"><span>Facebook</span></a></div><div role="listitem"><a class="profile" data-brand="yelp" href="https://www.yelp.com/biz/prime-time-raleigh" target="_blank" rel="noopener noreferrer" tabindex="-1"><img src="assets/trust-logos/yelp.png" alt="" width="29" height="29" decoding="async"><span>Yelp</span></a></div><div role="listitem"><a class="profile" data-brand="nextdoor" href="https://nextdoor.com/pages/prime-time-mobile-detaili-raleigh-nc/" target="_blank" rel="noopener noreferrer" tabindex="-1"><img src="assets/trust-logos/nextdoor.png" alt="" width="29" height="29" decoding="async"><span>Nextdoor</span></a></div><div role="listitem"><a class="profile" data-brand="instagram" href="https://www.instagram.com/prime_time_md/" target="_blank" rel="noopener noreferrer" tabindex="-1"><img src="assets/trust-logos/instagram.png" alt="" width="29" height="29" decoding="async"><span>Instagram</span></a></div><div role="listitem"><a class="profile" data-brand="tiktok" href="https://www.tiktok.com/@primetimemobiledetail" target="_blank" rel="noopener noreferrer" tabindex="-1"><img src="assets/trust-logos/tiktok.png" alt="" width="29" height="29" decoding="async"><span>TikTok</span></a></div><div role="listitem"><a class="profile" data-brand="linkedin" href="https://www.linkedin.com/company/prime-time-mobile-detail" target="_blank" rel="noopener noreferrer" tabindex="-1"><img src="assets/trust-logos/linkedin.png" alt="" width="29" height="29" decoding="async"><span>LinkedIn</span></a></div><div role="listitem"><a class="profile" data-brand="bbb" href="https://www.bbb.org/us/nc/raleigh/profile/auto-detailing/prime-time-mobile-detailing-0593-90306666" target="_blank" rel="noopener noreferrer" tabindex="-1"><img src="assets/trust-logos/bbb-outline-free.png" alt="" width="29" height="29" decoding="async"><span>BBB</span></a></div><div role="listitem"><a class="profile" data-brand="x" href="https://twitter.com/Prime_Time_md" target="_blank" rel="noopener noreferrer" tabindex="-1"><img src="assets/trust-logos/x.svg" alt="" width="29" height="29" decoding="async"><span>X</span></a></div><div role="listitem"><a class="profile" data-brand="youtube" href="https://www.youtube.com/watch?v=OlB4Dd_J1i0&amp;feature=youtu.be" target="_blank" rel="noopener noreferrer" tabindex="-1"><img src="assets/trust-logos/youtube.svg" alt="" width="29" height="29" decoding="async"><span>YouTube</span></a></div><div role="listitem"><a class="profile" data-brand="pinterest" href="https://www.pinterest.com/pin/prime-time-mobile-detailing--307089268346849905/" target="_blank" rel="noopener noreferrer" tabindex="-1"><img src="assets/trust-logos/pinterest.svg" alt="" width="29" height="29" decoding="async"><span>Pinterest</span></a></div></div></div></div>
@@ -50,21 +47,33 @@ function fit(){
   const gap=parseFloat(getComputedStyle(rail).getPropertyValue('--gap'));
   const isShort=w-gap<=viewport;
   rail.dataset.short=String(isShort&&first.childElementCount<3);
-  track.style.setProperty('--cycle',w+'px');
-  track.style.setProperty('--duration',Math.max(14,w/34)+'s');
-  const want=rail.dataset.short==='true'?1:Math.max(2,Math.ceil(viewport/w)+1);
+  cycleW=w;
+  const want=rail.dataset.short==='true'?1:Math.max(2,Math.ceil(viewport/w)+2);
   while(track.children.length>want)track.lastChild.remove();
   while(track.children.length<want){
     const copies=first.cloneNode(true);copies.setAttribute('aria-hidden','true');
     copies.querySelectorAll('a').forEach(node=>node.tabIndex=-1);track.append(copies);
   }
-  track.dataset.running=String(want>1);
+  if(cycleW>0&&rail.dataset.short!=='true'&&rail.scrollLeft===0)rail.scrollLeft=cycleW;
 }
 function display(catalog){
   if(!catalog?.profiles?.length||track.dataset.catalogVersion===catalog.revision)return;
   first=makeRun(catalog);track.replaceChildren(first);track.dataset.catalogVersion=catalog.revision;fit();
 }
 display(fallback);fit();
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let cycleW=0,lastT=0,lastUser=0,dragging=false,dragX=0,dragL=0;
+function wrap(){if(cycleW<=0)return;let sl=rail.scrollLeft;while(sl>=cycleW*2)sl-=cycleW;while(sl<cycleW)sl+=cycleW;if(sl!==rail.scrollLeft)rail.scrollLeft=sl}
+function step(now){requestAnimationFrame(step);if(!lastT)lastT=now;const dt=Math.min(50,now-lastT);lastT=now;
+  if(reducedMotion||document.hidden||rail.dataset.short==='true'||cycleW<=0)return;
+  if(dragging||now-lastUser<800){wrap();return}
+  rail.scrollLeft+=34*dt/1000;wrap()}
+requestAnimationFrame(step);
+addEventListener('wheel',e=>{if(e.target===rail||rail.contains(e.target))lastUser=performance.now()},{passive:true,capture:true});
+rail.addEventListener('wheel',e=>{e.preventDefault();const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;rail.scrollLeft+=d;lastUser=performance.now();wrap()},{passive:false});
+rail.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')return;dragging=true;dragX=e.clientX;dragL=rail.scrollLeft;rail.setPointerCapture(e.pointerId)});
+rail.addEventListener('pointermove',e=>{if(!dragging)return;rail.scrollLeft=dragL-(e.clientX-dragX);wrap()});
+for(const ev of['pointerup','pointercancel'])rail.addEventListener(ev,()=>{dragging=false;lastUser=performance.now()});
 if(window.ResizeObserver)new ResizeObserver(fit).observe(rail);else addEventListener('resize',fit,{passive:true});
 document.fonts?.ready.then(fit);
 })();
