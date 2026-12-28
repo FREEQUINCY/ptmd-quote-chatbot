@@ -127,8 +127,10 @@ e.preventDefault();e.stopImmediatePropagation();if(wrapper)parent.location.assig
 .reviews-top .filter-row{width:max-content;max-width:100%;margin-inline:auto}
 .reviews-top #review-topics{flex:0 1 auto}
 </style></head>
-<body><main class="frame"><header class="reviews-top" aria-label="Review filters">
- 
+<body><main class="frame"><header class="reviews-top" aria-label="Review summary and filters">
+ <div class="summary" aria-label="Google review rating 4.7 out of 5, more than 600 reviews">
+   <div class="summary-pill"><span class="summary-google" aria-hidden="true"></span><span>Google</span><strong>4.7/5</strong><span class="summary-stars" aria-hidden="true">★★★★★</span><span>(600+)</span><sup><a href="/source/#reviews" aria-label="Source for the Google review rating and count">1</a></sup></div>
+ </div>
  <div class="filter-row">
    <button id="review-search-toggle" type="button" class="search-toggle" aria-label="Search reviews" aria-expanded="false" aria-controls="review-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 4 4"/></svg></button>
    <div id="review-topics" role="group" aria-label="Filter reviews by topic" tabindex="0"></div>
