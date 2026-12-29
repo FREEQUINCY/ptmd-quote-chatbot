@@ -434,7 +434,7 @@ function summary(back){showStep(10);document.getElementById('prog').textContent=
      status.textContent='We haven’t confirmed delivery. Tap Request a final quote to retry the same request.';return;
     }
     if(result.sheetConfirmed!==true){attempt.status='sheet_pending';autosave();status.textContent='';return;}
-    attempt.status='sent';ptmdW2('quote_sent',{name:(S.name||'').split(' ')[0],vehicle:(S.vehicle&&S.vehicle[1])||'',service:(S.service||[]).join(', '),range:(assess()||{}).range||'',summary:answerSnapshot().filter(r=>['vehicle','service','condition','quality','addons','timing','location','coupon'].includes(r.key)).map(r=>[r.label,r.value])});noteStatus('Quote sent — Urable, email and backup confirmed.');showSent();
+    attempt.status='sent';ptmdW2('quote_sent',{name:S.name||'',email:S.email||'',phone:S.phone||'',vehicle:(S.vehicle&&S.vehicle[1])||'',service:(S.service||[]).join(', '),range:(assess()||{}).range||'',summary:answerSnapshot().filter(r=>['vehicle','service','condition','quality','addons','timing','location','coupon'].includes(r.key)).map(r=>[r.label,r.value])});noteStatus('Quote sent — Urable, email and backup confirmed.');showSent();
    }catch{status.textContent='We haven’t confirmed delivery. Tap Request a final quote to retry the same request.';}
    finally{finalQuoteFlight=false;if(attempt.status!=='sent'){request.disabled=false;request.textContent='Request a final quote';}}
   })();
