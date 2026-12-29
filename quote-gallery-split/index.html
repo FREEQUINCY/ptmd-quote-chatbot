@@ -1,0 +1,78 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Prime Time — Gallery</title><style>
+*{box-sizing:border-box}html,body{margin:0;padding:0;height:100%;overflow:hidden;font-family:Figtree,system-ui,sans-serif;background:transparent;scrollbar-width:none}::-webkit-scrollbar{width:0;height:0}
+.split{display:grid;grid-template-columns:1fr 1fr;height:100%;margin:0;padding:0}
+.blank{background:transparent}
+.gallery{overflow:hidden;position:relative;height:100%;min-height:0;margin:0;padding:0}
+.gallery::before,.gallery::after{content:"";position:absolute;left:0;right:0;height:1px;background:#d6d6d6;z-index:2;pointer-events:none}
+.gallery::before{top:0}.gallery::after{bottom:0}
+.track{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0;padding:0;animation:scroll 90s linear infinite;will-change:transform}
+/* Hover does NOT pause (Ryan 2026-12-17): gallery keeps flowing. */
+figure{margin:0;min-width:0;border-radius:8px;overflow:hidden}img,video{width:100%;height:34dvh;min-height:220px;object-fit:cover;display:block;border-radius:8px;background:#111}
+@keyframes scroll{from{transform:translateY(0)}to{transform:translateY(calc(-50% - 5px))}}
+@media(max-width:640px){.split{grid-template-columns:1fr}.blank{display:none}.gallery{height:100%}.track{grid-template-columns:1fr}img,video{height:auto;min-height:0;aspect-ratio:16/10}}
+@media(prefers-reduced-motion:reduce){.track{animation:none}.gallery{overflow-y:auto}}
+</style></head><body>
+<div class="split"><div class="blank" aria-hidden="true"></div><div class="gallery" aria-label="Prime Time detailing gallery"><div class="track" id="track"></div></div></div>
+<script>
+// Same strong gallery order as the Get a Free Quote gallery source,
+// with original service videos interspersed (light versions only).
+var ORDER=[24,13,32,30,20,37,28,26,27,23,19,36,25,18,1,8,16];
+var BASE='https://ptmd-master-booking-preview.ryandennie.workers.dev/master-booking/assets/booking-gallery/gallery-';
+var MEDIA='https://smartforms-ptmd-frontend.pages.dev/services/media/';
+// Original videos, smallest source versions: vehicle-540 (2.3MB),
+// semi-720 (2.2MB), aircraft (0.6MB). Posters are the original stills.
+var VIDEOS={3:['vehicle-540.mp4','vehicle.jpg'],9:['semi-720.mp4','semi.jpg'],14:['aircraft.mp4','aircraft.jpg']};
+var track=document.getElementById('track');
+var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var saveData=!!(navigator.connection&&navigator.connection.saveData);
+function addVideo(pair){
+  var f=document.createElement('figure'),v=document.createElement('video');
+  v.muted=true;v.defaultMuted=true;v.loop=true;v.playsInline=true;v.autoplay=true;
+  v.setAttribute('muted','');v.setAttribute('autoplay','');v.setAttribute('playsinline','');
+  v.preload='none';v.poster=MEDIA+pair[1];v.dataset.src=MEDIA+pair[0];
+  v.setAttribute('aria-label','Prime Time detailing video');
+  f.append(v);track.append(f);return v;
+}
+for(var pass=0;pass<2;pass++)ORDER.forEach(function(n,i){
+  var f=document.createElement('figure'),img=document.createElement('img');
+  img.src=BASE+String(n).padStart(2,'0')+'.webp';img.alt='';img.decoding='async';
+  img.loading=(pass===0&&i<2)?'eager':'lazy';f.append(img);track.append(f);
+  if(VIDEOS[i])addVideo(VIDEOS[i]);
+});
+// Light loading: a video downloads/plays only while on screen,
+// pauses (and unloads nothing already cached) when it scrolls away.
+// Sources verified playable: H.264 High (avc1.64001f), yuv420p,
+// moov-first MP4. Do not rely on IntersectionObserver alone: it does
+// not reliably re-fire while the CSS track transform is animating
+// (and the restored @keyframes above is what moves videos into view),
+// so also check real geometry against the gallery box on a timer.
+if(!reduced&&!saveData){
+  var gallery=document.querySelector('.gallery');
+  var videos=Array.prototype.slice.call(track.querySelectorAll('video'));
+  function playVideo(v){
+    if(!v.src){v.src=v.dataset.src;v.load()}
+    if(v.paused){var p=v.play();if(p&&p.catch)p.catch(function(){})}
+  }
+  videos.forEach(function(v){
+    v.addEventListener('error',function(){
+      if(v.dataset.retried||!v.src)return;v.dataset.retried='1';
+      setTimeout(function(){v.removeAttribute('src');v.load();checkVideos()},1000);
+    },true);
+  });
+  function checkVideos(){
+    var g=gallery.getBoundingClientRect();
+    videos.forEach(function(v){
+      var r=v.getBoundingClientRect();
+      var visible=Math.min(r.bottom,g.bottom)-Math.max(r.top,g.top);
+      if(visible>r.height*.2)playVideo(v);else if(!v.paused)v.pause();
+    });
+  }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(){checkVideos()},{threshold:[0,.2,.35]});
+    videos.forEach(function(v){io.observe(v)});
+  }
+  checkVideos();
+  setInterval(checkVideos,250);
+  document.addEventListener('visibilitychange',checkVideos);
+}
+</script></body></html>
