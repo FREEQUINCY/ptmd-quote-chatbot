@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><script>if(!location.search){history.replaceState(null,"",location.pathname+"?service=ceramic&section=packages")}</script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Prime Time Mobile Detailing — service section</title>
-<script src="routes.js"></script><script>
+<script src="/ptmd-quote-chatbot/ceramic-packages/routes.js"></script><script>
 // Only source-verified routes are admitted. No product, price or link data is copied into this adapter.
 const PTMD_SERVICES=PTMD_SERVICE_REGISTRY.routes;
 const PTMD_QUERY=new URLSearchParams(location.search),PTMD_SERVICE=PTMD_QUERY.get('service'),PTMD_SECTION=PTMD_QUERY.get('section');
@@ -8,9 +8,9 @@ const PTMD_ROUTE=Object.hasOwn(PTMD_SERVICES,PTMD_SERVICE)?PTMD_SERVICES[PTMD_SE
 const PTMD_VALID=PTMD_ROUTE&&Object.hasOwn(PTMD_ROUTE.sections,PTMD_SECTION);
 if(PTMD_VALID){document.documentElement.dataset.ptmdService=PTMD_SERVICE;document.documentElement.dataset.ptmdSection=PTMD_SECTION;history.replaceState(null,'',PTMD_ROUTE.route);}
 </script>
-<link rel="stylesheet" href="assets/index-BiYknVyo.css"><link rel="stylesheet" href="refine.css">
-<script type="module" src="assets/index-Dn7tp5Rc.js"></script>
-<script src="ptmd-embed-links.js"></script></head><body><div id="root"></div><script>
+<link rel="stylesheet" href="/ptmd-quote-chatbot/ceramic-packages/assets/index-BiYknVyo.css"><link rel="stylesheet" href="/ptmd-quote-chatbot/ceramic-packages/refine.css">
+<script type="module" src="/ptmd-quote-chatbot/ceramic-packages/assets/index-Dn7tp5Rc.js"></script>
+<script src="/ptmd-quote-chatbot/ceramic-packages/ptmd-embed-links.js"></script></head><body><div id="root"></div><script>
 (()=>{const root=document.getElementById('root');if(!PTMD_VALID){root.textContent='Unknown service section';return;}const selector=PTMD_ROUTE.sections[PTMD_SECTION];let target=null,last=0,queued=false,hostOrigin=null;
 const resize=new ResizeObserver(queue);function measure(force=false){queued=false;const node=root.querySelector('.shop main>'+selector);if(!node)return;if(node!==target){if(target)resize.unobserve(target);target=node;resize.observe(node);}
 for(const v of root.querySelectorAll('video'))if(!target.contains(v)){v.autoplay=false;v.pause();v.preload='none';}
