@@ -24,9 +24,14 @@ h1{font-family:Anton,Inter,sans-serif;font-weight:400;font-size:clamp(28px,4.4vw
 .book{display:block;margin-top:12px;background:#0b5ce6;color:#fff;text-decoration:none;text-align:center;font:700 14.5px Inter,sans-serif;padding:13px;border-radius:9px}
 .empty{padding:16px 18px;font-size:14px;color:#43536b}
 @media (min-width:760px){
-  .row{display:grid;grid-template-columns:1fr 300px;column-gap:26px}
-  .row p{grid-column:1}
-  .book{grid-column:2;grid-row:1 / span 2;align-self:center;margin-top:0}
+  .list{border:0;border-radius:0;overflow:visible}
+  .row{display:flex;align-items:center;gap:20px;padding:13px 4px;border-top:1px solid #e2e9f2}
+  .row:first-child{border-top:0}
+  .rhead{display:contents}
+  .rhead h3{order:1;width:185px;flex:none;font-size:17px}
+  .row p{order:2;flex:1;font-size:13px;margin:0}
+  .price{order:3;font-size:17px}
+  .book{order:4;flex:none;margin:0;padding:9px 18px;font-size:13px}
 }
 </style></head><body>
 <div class="wrap">
