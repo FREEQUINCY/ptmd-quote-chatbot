@@ -1,56 +1,26 @@
-<!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ceramic Coating Packages &amp; Pricing — Prime Time Mobile Detailing</title>
-<meta name="robots" content="noindex,nofollow">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-*{box-sizing:border-box}html,body{margin:0;padding:0}
-body{background:#fff;color:#0a1628;font-family:Inter,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-.wrap{max-width:1060px;margin:0 auto;padding:26px 16px 34px}
-h1{font-family:Anton,Inter,sans-serif;font-weight:400;font-size:clamp(28px,4.4vw,42px);letter-spacing:.01em;margin:0;text-transform:uppercase;color:#0a1628}
-.sub{margin:10px 0 0;font-size:15px;line-height:1.5;color:#43536b;max-width:760px}
-.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.pills button{border:0;background:#dce8f7;color:#0a1628;font:600 13.5px Inter,sans-serif;padding:11px 16px;border-radius:9px;cursor:pointer}
-.pills button[aria-selected="true"]{background:#0b5ce6;color:#fff}
-.list{margin-top:18px;border:1px solid #d7e0ec;border-radius:14px;overflow:hidden}
-.row{padding:16px 18px 18px;border-top:1px solid #e2e9f2}
-.row:first-child{border-top:0}
-.rhead{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
-.rhead h3{margin:0;font-family:Anton,Inter,sans-serif;font-weight:400;font-size:21px;text-transform:uppercase;letter-spacing:.01em}
-.price{font-family:Anton,Inter,sans-serif;font-size:21px;color:#0b5ce6;white-space:nowrap}
-.row p{margin:7px 0 0;font-size:14px;line-height:1.55;color:#43536b}
-.book{display:block;margin-top:12px;background:#0b5ce6;color:#fff;text-decoration:none;text-align:center;font:700 14.5px Inter,sans-serif;padding:13px;border-radius:9px}
-.empty{padding:16px 18px;font-size:14px;color:#43536b}
-@media (min-width:760px){
-  .list{border:0;border-radius:0;overflow:visible}
-  .row{display:flex;align-items:center;gap:20px;padding:13px 4px;border-top:1px solid #e2e9f2}
-  .row:first-child{border-top:0}
-  .rhead{display:contents}
-  .rhead h3{order:1;width:185px;flex:none;font-size:17px}
-  .row p{order:2;flex:1;font-size:13px;margin:0}
-  .price{order:3;font-size:17px}
-  .book{order:4;flex:none;margin:0;padding:9px 18px;font-size:13px}
-}
-</style></head><body>
-<div class="wrap">
-<h1>Packages &amp; Pricing</h1>
-<p class="sub">Exterior packages cover paint, headlights and exterior plastic. Interior protection is separate. Confirm any extra correction and warranty conditions before booking.</p>
-<div class="pills" id="pills" role="tablist"></div>
-<div class="list" id="list"></div>
-</div>
-<script>
-const DATA = {"order": ["Ceramic Top Coat", "Silver", "Gold", "Interior Ceramics", "Diamond"], "desc": {"Interior Ceramics": "One coat on leather, textiles, plastic trim and rubber. Interior only.", "Silver": "Seven-step prep, light compound and polish, one layer of 9H on paint, headlights and plastic. Includes windshield, front side windows and wheel faces. 5-year warranty.", "Ceramic Top Coat": "Wash, clay, gloss polish and alcohol wipe. One spray top coat on paint, headlights and plastic. 2-year warranty.", "Gold": "Seven-step prep with two-step polishing. Two layers each of 9H and top coat, plus glass, wheel faces and door jambs. 10-year warranty.", "Diamond": "Full 7-step prep with multi-step paint correction. Five layers of 10H on paint, headlights and plastic, plus top coat, glass, wheels and calipers. First-year boost and interior ceramic included. Lifetime warranty."}, "vehicles": {"Coupe / Sedan": {"Interior Ceramics": [300, "https://app.urable.com/virtual-shop/xITi5fJimggACyIaTWXf/V0Yu9GWMMjEOXJGku6p8?productServiceId=2QZ6gU2rHy0UqZDmHEbG&sku=CG5X8huCkboEt4XnDpJA"], "Silver": [895, "https://app.urable.com/virtual-shop/xITi5fJimggACyIaTWXf/V0Yu9GWMMjEOXJGku6p8?productServiceId=FOnP7TMwsp3BNYHTz7Ig&sku=fLVFAxa6DKzEaj6swoF9"], "Ceramic Top Coat": [495, "https://app.urable.com/virtual-shop/xITi5fJimggACyIaTWXf/V0Yu9GWMMjEOXJGku6p8?productServiceId=leu5jwZOk0UrF6Ju9T2o&sku=XLb2IzUBnKu04YAiLzG5"], "Gold": [1495, "https://app.urable.com/virtual-shop/xITi5fJimggACyIaTWXf/V0Yu9GWMMjEOXJGku6p8?productServiceId=qB4Q7VK9xcPXfDHjiYmy&sku=iYqPGaClzaw07vsJA2Uc"], "Diamond": [2495, "https://app.urable.com/virtual-shop/xITi5fJimggACyIaTWXf/V0Yu9GWMMjEOXJGku6p8?productServiceId=aH3pGufF1MhHbOILH8fm&sku=hDGfP9AecSgfU9LsmkJN"]}, "SUV / Truck": {"Interior Ceramics": [300, "https://app.urable.com/virtual-shop/xITi5fJimggACyIaTWXf/V0Yu9GWMMjEOXJGku6p8?productServiceId=2QZ6gU2rHy0UqZDmHEbG&sku=CG5X8huCkboEt4XnDpJA"], "Silver": [1045, "https://app.urable.com/virtual-shop/xITi5fJimggACyIaTWXf/V0Yu9GWMMjEOXJGku6p8?productServiceId=FOnP7TMwsp3BNYHTz7Ig&sku=j9dQHrT0NdC1byIUlxOd"], "Ceramic Top Coat": [575, "https://app.urable.com/virtual-shop/xITi5fJimggACyIaTWXf/V0Yu9GWMMjEOXJGku6p8?productServiceId=leu5jwZOk0UrF6Ju9T2o&sku=waxHAknCpD5cgVkt3OGX"], "Gold": [1745, "https://app.urable.com/virtual-shop/xITi5fJimggACyIaTWXf/V0Yu9GWMMjEOXJGku6p8?productServiceId=qB4Q7VK9xcPXfDHjiYmy&sku=OsY04SJ1PFV2pYeKcUwC"], "Diamond": [2895, "https://app.urable.com/virtual-shop/xITi5fJimggACyIaTWXf/V0Yu9GWMMjEOXJGku6p8?productServiceId=aH3pGufF1MhHbOILH8fm&sku=WDFLDlF3n4x5hsHx2jC1"]}, "Third Row": {"Interior Ceramics": [300, "https://app.urable.com/virtual-shop/xITi5fJimggACyIaTWXf/V0Yu9GWMMjEOXJGku6p8?productServiceId=2QZ6gU2rHy0UqZDmHEbG&sku=CG5X8huCkboEt4XnDpJA"], "Silver": [1195, "https://app.urable.com/virtual-shop/xITi5fJimggACyIaTWXf/V0Yu9GWMMjEOXJGku6p8?productServiceId=FOnP7TMwsp3BNYHTz7Ig&sku=aMsoClGIGDOPY89SKWXw"], "Ceramic Top Coat": [650, "https://app.urable.com/virtual-shop/xITi5fJimggACyIaTWXf/V0Yu9GWMMjEOXJGku6p8?productServiceId=leu5jwZOk0UrF6Ju9T2o&sku=7CLh3d7gNilIHwbnblLg"], "Gold": [1995, "https://app.urable.com/virtual-shop/xITi5fJimggACyIaTWXf/V0Yu9GWMMjEOXJGku6p8?productServiceId=qB4Q7VK9xcPXfDHjiYmy&sku=YexzciFRCbMxyk8p0j32"], "Diamond": [3295, "https://app.urable.com/virtual-shop/xITi5fJimggACyIaTWXf/V0Yu9GWMMjEOXJGku6p8?productServiceId=aH3pGufF1MhHbOILH8fm&sku=kmnxGSfl2buIv7E9N7I0"]}, "Model 3 / S": {"Interior Ceramics": [300, "https://app.urable.com/virtual-shop/xITi5fJimggACyIaTWXf/V0Yu9GWMMjEOXJGku6p8?productServiceId=2QZ6gU2rHy0UqZDmHEbG&sku=CG5X8huCkboEt4XnDpJA"], "Silver": [895, "https://app.urable.com/virtual-shop/xITi5fJimggACyIaTWXf/V0Yu9GWMMjEOXJGku6p8?productServiceId=FOnP7TMwsp3BNYHTz7Ig&sku=fLVFAxa6DKzEaj6swoF9"], "Ceramic Top Coat": [495, "https://app.urable.com/virtual-shop/xITi5fJimggACyIaTWXf/V0Yu9GWMMjEOXJGku6p8?productServiceId=leu5jwZOk0UrF6Ju9T2o&sku=XLb2IzUBnKu04YAiLzG5"], "Gold": [1495, "https://app.urable.com/virtual-shop/xITi5fJimggACyIaTWXf/V0Yu9GWMMjEOXJGku6p8?productServiceId=qB4Q7VK9xcPXfDHjiYmy&sku=iYqPGaClzaw07vsJA2Uc"], "Diamond": [2495, "https://app.urable.com/virtual-shop/xITi5fJimggACyIaTWXf/V0Yu9GWMMjEOXJGku6p8?productServiceId=aH3pGufF1MhHbOILH8fm&sku=hDGfP9AecSgfU9LsmkJN"]}, "Model X / Y": {"Interior Ceramics": [300, "https://app.urable.com/virtual-shop/xITi5fJimggACyIaTWXf/V0Yu9GWMMjEOXJGku6p8?productServiceId=2QZ6gU2rHy0UqZDmHEbG&sku=CG5X8huCkboEt4XnDpJA"], "Silver": [1045, "https://app.urable.com/virtual-shop/xITi5fJimggACyIaTWXf/V0Yu9GWMMjEOXJGku6p8?productServiceId=FOnP7TMwsp3BNYHTz7Ig&sku=j9dQHrT0NdC1byIUlxOd"], "Ceramic Top Coat": [575, "https://app.urable.com/virtual-shop/xITi5fJimggACyIaTWXf/V0Yu9GWMMjEOXJGku6p8?productServiceId=leu5jwZOk0UrF6Ju9T2o&sku=waxHAknCpD5cgVkt3OGX"], "Gold": [1745, "https://app.urable.com/virtual-shop/xITi5fJimggACyIaTWXf/V0Yu9GWMMjEOXJGku6p8?productServiceId=qB4Q7VK9xcPXfDHjiYmy&sku=OsY04SJ1PFV2pYeKcUwC"], "Diamond": [2895, "https://app.urable.com/virtual-shop/xITi5fJimggACyIaTWXf/V0Yu9GWMMjEOXJGku6p8?productServiceId=aH3pGufF1MhHbOILH8fm&sku=WDFLDlF3n4x5hsHx2jC1"]}, "Cybertruck": {"Interior Ceramics": [300, "https://app.urable.com/virtual-shop/xITi5fJimggACyIaTWXf/V0Yu9GWMMjEOXJGku6p8?productServiceId=2QZ6gU2rHy0UqZDmHEbG&sku=CG5X8huCkboEt4XnDpJA"], "Silver": [1045, "https://app.urable.com/virtual-shop/xITi5fJimggACyIaTWXf/V0Yu9GWMMjEOXJGku6p8?productServiceId=FOnP7TMwsp3BNYHTz7Ig&sku=j9dQHrT0NdC1byIUlxOd"], "Ceramic Top Coat": [575, "https://app.urable.com/virtual-shop/xITi5fJimggACyIaTWXf/V0Yu9GWMMjEOXJGku6p8?productServiceId=leu5jwZOk0UrF6Ju9T2o&sku=waxHAknCpD5cgVkt3OGX"], "Gold": [1745, "https://app.urable.com/virtual-shop/xITi5fJimggACyIaTWXf/V0Yu9GWMMjEOXJGku6p8?productServiceId=qB4Q7VK9xcPXfDHjiYmy&sku=OsY04SJ1PFV2pYeKcUwC"], "Diamond": [2895, "https://app.urable.com/virtual-shop/xITi5fJimggACyIaTWXf/V0Yu9GWMMjEOXJGku6p8?productServiceId=aH3pGufF1MhHbOILH8fm&sku=WDFLDlF3n4x5hsHx2jC1"]}}, "groups": ["Coupe / Sedan", "SUV / Truck", "Third Row", "Exotic / Supercar", "Model 3 / S", "Model X / Y", "Cybertruck"]};
-const pillsEl = document.getElementById('pills'), listEl = document.getElementById('list');
-let cur = DATA.groups[0];
-function render(){
-  pillsEl.innerHTML = DATA.groups.map(g => '<button role="tab" aria-selected="' + (g===cur) + '" data-g="' + g + '">' + g + '</button>').join('');
-  pillsEl.querySelectorAll('button').forEach(b => b.onclick = () => { cur = b.dataset.g; render(); });
-  const veh = DATA.vehicles[cur] || {};
-  const rows = DATA.order.filter(t => veh[t]).map(t =>
-    '<div class="row"><div class="rhead"><h3>' + t + '</h3><span class="price">$' + veh[t][0].toLocaleString() + '</span></div><p>' + DATA.desc[t] + '</p><a class="book" href="' + veh[t][1] + '" target="_blank" rel="noopener">Book online &#8599;</a></div>').join('');
-  listEl.innerHTML = rows || '<div class="empty">Packages for this vehicle type are quoted individually — contact us for pricing.</div>';
-}
-render();
+<!doctype html><html lang="en"><head><script>if(!location.search){history.replaceState(null,"",location.pathname+"?service=ceramic&section=packages")}</script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Prime Time Mobile Detailing — service section</title>
+<script src="routes.js"></script><script>
+// Only source-verified routes are admitted. No product, price or link data is copied into this adapter.
+const PTMD_SERVICES=PTMD_SERVICE_REGISTRY.routes;
+const PTMD_QUERY=new URLSearchParams(location.search),PTMD_SERVICE=PTMD_QUERY.get('service'),PTMD_SECTION=PTMD_QUERY.get('section');
+const PTMD_ENTRY=location.pathname+location.search;
+const PTMD_ROUTE=Object.hasOwn(PTMD_SERVICES,PTMD_SERVICE)?PTMD_SERVICES[PTMD_SERVICE]:null;
+const PTMD_VALID=PTMD_ROUTE&&Object.hasOwn(PTMD_ROUTE.sections,PTMD_SECTION);
+if(PTMD_VALID){document.documentElement.dataset.ptmdService=PTMD_SERVICE;document.documentElement.dataset.ptmdSection=PTMD_SECTION;history.replaceState(null,'',PTMD_ROUTE.route);}
+</script>
+<link rel="stylesheet" href="assets/index-BiYknVyo.css"><link rel="stylesheet" href="refine.css">
+<script type="module" src="assets/index-Dn7tp5Rc.js"></script>
+<script src="ptmd-embed-links.js"></script></head><body><div id="root"></div><script>
+(()=>{const root=document.getElementById('root');if(!PTMD_VALID){root.textContent='Unknown service section';return;}const selector=PTMD_ROUTE.sections[PTMD_SECTION];let target=null,last=0,queued=false,hostOrigin=null;
+const resize=new ResizeObserver(queue);function measure(force=false){queued=false;const node=root.querySelector('.shop main>'+selector);if(!node)return;if(node!==target){if(target)resize.unobserve(target);target=node;resize.observe(node);}
+for(const v of root.querySelectorAll('video'))if(!target.contains(v)){v.autoplay=false;v.pause();v.preload='none';}
+if(!document.documentElement.dataset.ptmdReady){document.documentElement.dataset.ptmdReady='1';history.replaceState(null,'',PTMD_ENTRY)}
+const h=Math.ceil(target.getBoundingClientRect().bottom-root.getBoundingClientRect().top);if(h>0&&(force||h!==last)){last=h;document.documentElement.dataset.ptmdHeight=String(h);if(parent!==window)parent.postMessage({type:'ptmd-resize',source:'ptmd-service-section',service:PTMD_SERVICE,section:PTMD_SECTION,height:h},hostOrigin||'*');}}
+function queue(){if(!queued){queued=true;requestAnimationFrame(()=>measure())}}
+new MutationObserver(queue).observe(root,{childList:true,subtree:true,attributes:true,attributeFilter:['class','aria-expanded','aria-pressed']});window.addEventListener('resize',queue);window.addEventListener('load',queue,{once:true});document.fonts?.ready.then(queue);document.fonts?.addEventListener('loadingdone',queue);root.addEventListener('load',queue,true);root.addEventListener('toggle',queue,true);
+window.addEventListener('message',e=>{if(e.source!==parent||e.data?.type!=='ptmd-measure-section')return;hostOrigin=e.origin==='null'?null:e.origin;measure(true)});
+// Only embed-owned anchors are normalized; all source booking links remain direct.
+PTMD_EMBED_LINKS.watch(root);
+root.addEventListener('click',e=>{const a=e.target.closest?.('a[href]');if(!a||e.defaultPrevented)return;PTMD_EMBED_LINKS.normalize(a);},true);queue();})();
 </script></body></html>
+
