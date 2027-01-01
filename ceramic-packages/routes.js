@@ -1,5 +1,5 @@
-// Canonical Atoms route/section registry. Only selectors and labels; all customer data remains in the source app.
-(()=>{const source='https://1420862-ae9e607eb5974354a627326ebaa4e4a7-6-latest.app.atoms.dev';
+// Prime Time service route/section registry. Ours — selectors and labels only; all data lives in this repo.
+(()=>{const source='https://freequincy.github.io/ptmd-quote-chatbot/ceramic-packages/';
 const routes=[
 ['mold','Vehicle mold removal','packages','#rates'],
 ['ceramic','Ceramic coating','packages','#rates'],
