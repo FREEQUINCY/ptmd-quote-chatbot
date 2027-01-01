@@ -1,0 +1,59 @@
+{
+  "title": "Prime Time Mobile Detailing — Policies & Warranties",
+  "source": "Lamar Shearin, Dec 30, 2026 email (DIRECT REQUESTS tab, sections 1, 2 and 4). Verbatim where he gave wording.",
+  "verifiedDate": "2027-01-01",
+  "sections": [
+    {"id": "before-you-book", "heading": "Before you book", "items": [
+      {"label": "Deposit", "text": "A 25% deposit is collected when you book online. It is non-refundable and goes toward your service."},
+      {"label": "Rescheduling", "text": "Your first reschedule is free with at least 72 hours' notice, and your deposit moves to the new date. With less notice, or if we can't access the vehicle on arrival, the deposit is forfeited."},
+      {"label": "Rain", "text": "We keep your appointment and decide based on conditions. If we can't do the work safely or properly, we reschedule at no charge or refund your deposit. The 72-hour rule does not apply."},
+      {"label": "If we cancel", "text": "We move your deposit to a new date, or refund it in full if we can't agree on one."},
+      {"label": "Our guarantee", "text": "Tell us within 7 days and we will fix it within 14 days. Both are counted from the date of your appointment, and there is no extra charge."},
+      {"label": "Arrival window", "text": "30 to 60 minutes."}
+    ]},
+    {"id": "good-to-know", "heading": "Good to know", "items": [
+      {"label": "Experience", "text": "15 years of hands-on experience. In business since 2017."},
+      {"label": "Training", "text": "Factory trained by Ceramic Pro in ceramic coating, paint protection film and window tint. Our training also includes the Majestic Solutions Shield Ceramic Coatings Class."},
+      {"label": "Hours", "text": "Monday to Sunday, 7:00 AM to 7:00 PM Eastern. After-hours service by request. Closed December 25 and January 1."},
+      {"label": "100% mobile", "text": "No walk-in shop. We come to homes, offices, marinas and storage facilities."},
+      {"label": "Insurance", "text": "We carry general liability insurance."},
+      {"label": "Water and power", "text": "We bring our own water, power and equipment. We may also ask to use your water and power if available."},
+      {"label": "Travel", "text": "We may charge a travel fee for locations more than 1.5 hours away, or cancel depending on the package. We confirm any fee before booking, and if we cancel because of distance, the full deposit is refunded."},
+      {"label": "Winter Sale", "text": "25% off detailing packages with code WINTER through March 1, 2027. Excludes ceramic coating, tint, RVs, boats and add-ons."},
+      {"label": "Combining offers", "text": "Offers cannot be combined. If you qualify for more than one, you choose which discount to use."}
+    ]},
+    {"id": "warranty-claims", "heading": "Warranties — how claims work", "items": [
+      {"label": "The terms", "text": "All of these are Prime Time limited warranties. They cover the original customer and don't transfer. To make a claim, call or text (919) 436-0143 within 14 days of noticing the problem, with your invoice or certificate and photos. These warranties give you specific legal rights, and you may have others that vary by state."}
+    ]},
+    {"id": "warranty-cars", "heading": "Warranty — cars, trucks and SUVs (ceramic coating)", "items": [
+      {"label": "Terms", "text": "Ceramic Top Coat 2 years, Silver 5 years, Gold 10 years, Diamond for as long as you own the vehicle."},
+      {"label": "To keep it active", "text": "A yearly Ceramic Boost with Prime Time within 30 days of the install anniversary."}
+    ]},
+    {"id": "warranty-boats", "heading": "Warranty — boats (ceramic coating)", "items": [
+      {"label": "Term", "text": "The term for your Silver, Gold or Diamond package is written on your warranty certificate and starts on the install date."},
+      {"label": "What it covers", "text": "Coated gelcoat and paint above the waterline, on the surfaces listed on your certificate, against oxidizing, chalking and losing gloss from the sun, and loss of water beading."},
+      {"label": "What we do", "text": "We inspect the area and clean, correct or re-coat it, with no charge for coating or labor."},
+      {"label": "To keep it active", "text": "A yearly Ceramic Boost with Prime Time within 30 days of the install anniversary, a fresh-water rinse after every outing, and no acid hull cleaners. We recommend a Boost every 6 months for boats kept in salt or brackish water or in a wet slip."},
+      {"label": "Not covered", "text": "Anything below the waterline; dock, fender, line or trailer wear; collision, grounding, storm or other accidents; droppings, waterline scum, marine growth or exhaust and fuel stains left to sit; cracks, blisters or oxidation that were there before; and repairs or repainting done afterward."}
+    ]},
+    {"id": "warranty-rvs", "heading": "Warranty — RVs and campers (ceramic coating)", "items": [
+      {"label": "Term", "text": "The term for your Silver, Gold or Diamond package is written on your warranty certificate and starts on the install date."},
+      {"label": "What it covers", "text": "Coated paint and fiberglass, on the surfaces listed on your certificate, against oxidizing, chalking and losing gloss from the sun, and loss of water beading."},
+      {"label": "What we do", "text": "We inspect the area and clean, correct or re-coat it, with no charge for coating or labor."},
+      {"label": "To keep it active", "text": "A yearly Ceramic Boost with Prime Time within 30 days of the install anniversary, pH-neutral soap, and no spinning-brush or truck stop washes."},
+      {"label": "Not covered", "text": "The roof, seams, sealants, leaks or water damage; fiberglass separating or cracking; decals that were already cracked, faded or lifting; rock chips, tree limbs and scrapes; collision, storm or other accidents; black streaks, sap, bugs or droppings left to sit; harsh cleaners; and repairs or repainting done afterward."}
+    ]},
+    {"id": "warranty-ppf", "heading": "Warranty — paint protection film", "items": [
+      {"label": "Film", "text": "Covered against yellowing, cracking, bubbling and separating for the film manufacturer's warranty period, which is written on your invoice."},
+      {"label": "Our installation", "text": "Covered against lifting or peeling edges for 12 months from the install date."},
+      {"label": "What we do", "text": "Remove and replace the affected piece of film."},
+      {"label": "Not covered", "text": "Rock chips, scratches or road damage to the film; accidents, vandalism or storm damage; pressure washing too close to the edges; harsh chemicals, or stains left to sit; paint that was already repainted, chipped or peeling; paint that lifts when film is removed; and film someone else repaired or removed."}
+    ]},
+    {"id": "warranty-tint", "heading": "Warranty — window tint (lifetime)", "items": [
+      {"label": "Term", "text": "As long as the original customer owns the vehicle."},
+      {"label": "What it covers", "text": "Peeling, bubbling, cracking, separating or turning purple in film we installed, under normal use."},
+      {"label": "What we do", "text": "Remove and replace the affected film at no charge for film or labor. If that film is no longer available, we use a comparable one."},
+      {"label": "Not covered", "text": "Scratches, cuts, accidents, vandalism, stickers or suction cups; harsh or ammonia-based cleaners; broken or replaced glass; film someone else repaired or removed; rolling down or cleaning the windows within 5 days of installation; the light haze or small water pockets that are normal while film cures; and film removed because of an inspection or tint law."}
+    ]}
+  ]
+}
