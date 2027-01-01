@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Call or text Prime Time</title><style>
+/* Iframe-flush: button top edge = iframe top (0), bottom edge = iframe
+   bottom (100cqh/100dvh). No breathing gap, no margin/padding inset.
+   Width = height (narrow square), capped by (iframe width - gap)/2;
+   when width-capped, height stays flush top-to-bottom. Glyph scales. */
+html,body{margin:0;padding:0;width:100%;height:100%;background:transparent;overflow:hidden;scrollbar-width:none}
+body::-webkit-scrollbar{display:none}
+.wrap{container-type:size;display:flex;width:100%;height:100%;margin:0;padding:0;align-items:stretch;justify-content:center;gap:6px;box-sizing:border-box}
+a{--gap:6px;--btn-w:min(100dvh,calc((100vw - var(--gap))/2));
+  display:grid;place-items:center;flex:0 0 auto;margin:0;padding:0;
+  width:var(--btn-w);height:100dvh;min-width:0;min-height:0;
+  align-self:stretch;border-radius:4px;background:#fff;color:#171a20;
+  border:1px solid rgba(23,26,32,.16);
+  text-decoration:none;box-sizing:border-box}
+@supports(width:1cqh){
+  a{--btn-w:min(100cqh,calc((100cqw - var(--gap))/2));height:100cqh;border-radius:4px}
+}
+a svg{width:42%;height:42%;max-width:62%;max-height:42%}
+a:focus-visible{outline:2px solid #6faeff;outline-offset:-2px}
+@media(hover:hover){a:hover{background:#eef1f6}}
+</style></head><body><div class="wrap" role="group" aria-label="Call or text Prime Time">
+<a href="tel:+19194360143" aria-label="Call Prime Time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.2 3.8 9.4 8 7.8 9.6c1.1 2.3 2.9 4.1 5.2 5.2l1.6-1.6 4.2 2.2-.6 3.1c-.2.9-1 1.5-1.9 1.5C9.5 20 4 14.5 4 7.7c0-.9.6-1.7 1.5-1.9l1.7-.4z"/></svg></a>
+<a href="sms:+19194360143" aria-label="Text Prime Time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v10H9l-4 3V5z"/></svg></a>
+</div></body></html>
