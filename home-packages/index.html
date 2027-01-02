@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prime Time Mobile Detailing — homepage section</title><meta name="robots" content="noindex,nofollow">
+<script>
+const PTMD_SECTIONS={header:'header',promo:'.winter',hero:'.hero','pay-later':'.pay-options',featured:'.feature',packages:'#packages',services:'.moreStrip',process:'#process',faq:'#faq',footer:'footer'};
+const PTMD_SECTION=new URLSearchParams(location.search).get('section')||'hero';
+if(PTMD_SECTIONS[PTMD_SECTION])document.documentElement.dataset.ptmdSection=PTMD_SECTION;
+// Preserve the entry URL in the parent and mount the exact home route in the frame.
+const PTMD_PATH=location.pathname, PTMD_QUERY=location.search;
+history.replaceState(null,'','/');
+</script>
+<link rel="stylesheet" href="/ptmd-quote-chatbot/ceramic-packages/assets/index-BiYknVyo.css">
+<script type="module" src="/ptmd-quote-chatbot/ceramic-packages/assets/index-Dn7tp5Rc.js"></script>
+<style>
+html,body{margin:0;padding:0;width:100%;min-width:0;min-height:0;overflow-x:clip;background:transparent}
+html[data-ptmd-section] #root{visibility:hidden}html[data-ptmd-ready] #root{visibility:visible}
+html[data-ptmd-section]:not([data-ptmd-section=header]) .shop>header,html[data-ptmd-section]:not([data-ptmd-section=footer]) .shop>footer,html[data-ptmd-section=header] .shop>main,html[data-ptmd-section=footer] .shop>main{display:none!important}
+html[data-ptmd-section=promo] .shop main>:not(.winter),html[data-ptmd-section=hero] .shop main>:not(.hero),html[data-ptmd-section=pay-later] .shop main>:not(.pay-options),html[data-ptmd-section=featured] .shop main>:not(.feature),html[data-ptmd-section=packages] .shop main>:not(#packages),html[data-ptmd-section=services] .shop main>:not(.moreStrip),html[data-ptmd-section=process] .shop main>:not(#process),html[data-ptmd-section=faq] .shop main>:not(#faq){display:none!important}
+html[data-ptmd-section=header] .shop header{position:relative;top:auto}html[data-ptmd-section=header] .shop header nav.show{max-height:none;overflow:visible}
+
+/* Ryan-approved: remove the single extra CTA sentence below the package list. */
+html[data-ptmd-section=packages] #packages .advice{display:none!important}
+/* Match the package canvas to its original background, including any fixed host reserve. */
+html[data-ptmd-section=packages],html[data-ptmd-section=packages] body{background:#f1f5fa}
+</style><link rel="stylesheet" href="/ptmd-quote-chatbot/home-packages/mobile-refine.css"><script src="/ptmd-quote-chatbot/ceramic-packages/ptmd-embed-links.js"></script></head><body><div id="root"></div>
+<script>
+(()=>{
+ const key=PTMD_SECTION,selector=PTMD_SECTIONS[key],root=document.getElementById('root');
+ if(!selector){root.textContent='Unknown homepage section';document.documentElement.dataset.ptmdReady='1';return;}
+ let last=0,target=null,scheduled=false,hostOrigin=null;
+ const resize=new ResizeObserver(()=>queue());
+ function send(force=false){
+   const node=root.querySelector('.shop '+selector);if(!node)return;
+   if(node!==target){if(target)resize.unobserve(target);target=node;resize.observe(target);}
+   for(const v of root.querySelectorAll('video'))if(!target.contains(v)&&v!==target){v.autoplay=false;v.pause();v.preload='none';}
+   if(!document.documentElement.dataset.ptmdReady){document.documentElement.dataset.ptmdReady='1';history.replaceState(null,'',PTMD_PATH+PTMD_QUERY)}
+   const top=root.getBoundingClientRect().top;
+   const nav=key==='header'?target.querySelector('nav.show'):null;
+   const h=Math.ceil(Math.max(target.getBoundingClientRect().bottom-top,nav?nav.getBoundingClientRect().bottom-top:0));
+   if(h>0&&(force||h!==last)){last=h;document.documentElement.dataset.ptmdHeight=String(h);if(parent!==window)parent.postMessage({type:'ptmd-resize',source:'ptmd-section',section:key,height:h},hostOrigin||'*');}
+ }
+ function queue(){if(!scheduled){scheduled=true;requestAnimationFrame(()=>{scheduled=false;send()})}}
+ const mutation=new MutationObserver(queue);mutation.observe(root,{childList:true,subtree:true,attributes:true,attributeFilter:['class','aria-expanded','open']});
+ window.addEventListener('resize',queue);window.addEventListener('load',queue,{once:true});document.fonts?.ready.then(queue);document.fonts?.addEventListener('loadingdone',queue);
+ root.addEventListener('toggle',queue,true);root.addEventListener('load',queue,true);
+ window.addEventListener('message',e=>{if(e.source!==parent)return;if(e.data?.type==='ptmd-measure-section'){hostOrigin=e.origin;send(true)}});
+ // Direct source booking URLs and the owner's quote page mapping apply only within this embed.
+ PTMD_EMBED_LINKS.watch(root);
+ root.addEventListener('click',e=>{
+   const a=e.target.closest?.('a[href]');if(!a||e.defaultPrevented)return;
+   const href=PTMD_EMBED_LINKS.normalize(a);
+   if(e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||!href?.startsWith('https://'))return;
+   const u=new URL(href),keyByHash={'#packages':'packages','#howitworks':'process'};
+   if(hostOrigin&&hostOrigin===location.origin&&parent!==window&&u.origin===PTMD_EMBED_LINKS.site&&u.pathname==='/'&&keyByHash[u.hash]){e.preventDefault();e.stopPropagation();parent.postMessage({type:'ptmd-navigate',source:'ptmd-section',section:key,target:keyByHash[u.hash],href},hostOrigin);}
+ },true);
+ queue();
+})();
+</script></body></html>
+
